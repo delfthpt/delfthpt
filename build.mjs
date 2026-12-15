@@ -229,7 +229,7 @@ const personCard = (p) => {
   if (p.photo) {
     const [w, h] = imgSize(p.photo);
     const cls = `portrait${w / h > 1.25 ? ' wide' : ''}`;
-    const img = pic(p.photo, p.alt || t('Portrait of {name}', { name: p.name }));
+    const img = pic(p.photo, p.alt || t('Portrait of {name}', { name: L === 'nl' ? p.name.replace(/^Dr\. /, 'dr. ') : p.name })); // "dr." within a Dutch sentence
     photo = existsSync(`public/img/full/${p.photo}`)
       ? `<a class="zoom ${cls}" href="/img/full/${p.photo}" data-cap="${esc(p.name)}">${img}</a>`
       : `<div class="${cls}">${img}</div>`;
@@ -249,7 +249,9 @@ const personCard = (p) => {
 /* ---------- Publications: one list ---------- */
 // Publications stay English on the Dutch pages, apart from the status of a paper that is under review.
 const journal = (j) => (L === 'nl' ? j.replace('under review', t('under review')) : j);
-const pubItem = (p) => `<li><span class="yr">${p.y}</span>${esc(p.a)}. <i${en()}>${esc(p.t)}</i>. ${esc(journal(p.j))}.${p.doi ? ` <a href="https://doi.org/${p.doi}" rel="noopener">doi:${esc(p.doi)}</a>` : ''}</li>`;
+// So is the number of authors after "et al.", such as "(15 authors, including I. Iakubivskyi)".
+const authors = (a) => (L === 'nl' ? a.replace(/\((\d+) authors(?:, including ([^)]+))?\)/, (m, n, name) => `(${name ? t('{n} authors, including {name}', { n, name }) : t('{n} authors', { n })})`) : a);
+const pubItem = (p) => `<li><span class="yr">${p.y}</span>${esc(authors(p.a))}. <i${en()}>${esc(p.t)}</i>. ${esc(journal(p.j))}.${p.doi ? ` <a href="https://doi.org/${p.doi}" rel="noopener">doi:${esc(p.doi)}</a>` : ''}</li>`;
 // A list of more than five papers sits in a frame that shows about five and scrolls, with a button that opens the whole list.
 const pubList = (list, label) => (list.length <= 5 ? `<ul class="pubs">${list.map(pubItem).join('')}</ul>`
   : `<div class="pubframe" tabindex="0" role="region" aria-label="${attr(label)}: ${attr(t('{n} papers, scroll to see all', { n: list.length }))}">

@@ -313,7 +313,7 @@
         p: (d) => 4.71 * (1 - Math.pow((1737 - d) / 1737, 2)),
         layers: [[LAYER.crust, 40, CRUST], [LAYER.mantle, 1400, MANTLE], [LAYER.core, 1737, CORE]],
         notes: [[40, T('The pale crust of the Moon is thought to have floated to the top of an ocean of magma soon after the Moon formed.', 'Men denkt dat de lichte korst van de Maan kort na het ontstaan van de Maan is komen bovendrijven op een oceaan van magma.')],
-          [550, T('The dark mare basalts of the Moon come from melting in this part of the mantle.', 'De donkere mare-basalten van de Maan ontstaan door smelten in dit deel van de mantel.')],
+          [550, T('The dark mare basalts of the Moon come from melting in this part of the mantle.', 'De donkere marebasalten van de Maan ontstaan door smelten in dit deel van de mantel.')],
           [Infinity, T('At full pressure the press reaches about halfway to the centre of the Moon.', 'Bij volle druk reikt de pers tot ongeveer halverwege het middelpunt van de Maan.')]] },
       mercury: { name: T('Mercury', 'Mercurius'), R: 2440, g: 3.70, c: ['#d8cfc4', '#8f857b', '#35302c'], feat: 'craters', seed: 21,
         p: [[0, 0], [35, 0.36], [420, 5.06]],
@@ -324,9 +324,9 @@
         p: (d) => (d <= 500 ? interp([[0, 0], [100, 0.126], [350, 0.51], [500, 0.77]], d) : 0.77 + 9.089e-7 * (2075 * 2075 - Math.pow(2575 - d, 2))),
         layers: [[LAYER.ice, 100, '#cfe8f5'], [LAYER.ocean, 350, '#3f8fd0'], [LAYER.hpice, 500, '#8fb8d6'], [LAYER.rock, 2575, '#8a6a4a']],
         notes: [[100, T('The outer shell of Titan is water ice, as hard as rock in the cold at its surface.', 'De buitenste schil van Titan is waterijs, zo hard als steen in de kou aan het oppervlak.')],
-          [350, T('Models of Titan place an ocean of liquid water under the ice shell.', 'Modellen van Titan plaatsen een oceaan van vloeibaar water onder de ijsschil.')],
+          [350, T('Models of Titan place an ocean of liquid water under the ice shell.', 'Volgens modellen ligt er onder de ijsschil van Titan een oceaan van vloeibaar water.')],
           [500, T('Under this pressure, water freezes into dense forms of ice that sink instead of float.', 'Onder deze druk bevriest water tot dichte vormen van ijs die zinken in plaats van drijven.')],
-          [Infinity, T('Below the ice shell and the internal ocean, the press reaches conditions deep inside the rocky interior of Titan.', 'Onder de ijsschil en de inwendige oceaan bereikt de pers omstandigheden diep in het rotsachtige inwendige van Titan.')]] },
+          [Infinity, T('Below the ice shell and the internal ocean, the press reaches conditions deep inside the rocky interior of Titan.', 'Onder de ijsschil en de ondergrondse oceaan bereikt de pers omstandigheden diep in het rotsachtige inwendige van Titan.')]] },
       vesta: { name: 'Vesta', R: 263, g: 0.25, c: ['#d9d4cc', '#8d8880', '#33302c'], feat: 'craters', seed: 31,
         p: (d) => 0.115 * (1 - Math.pow((263 - d) / 263, 2)),
         layers: [[LAYER.crust, 20, CRUST], [LAYER.mantle, 150, MANTLE], [LAYER.core, 263, CORE]],
@@ -532,12 +532,12 @@
     };
     const order = ['venus', 'earth', 'mars', 'moon', 'io', 'psyche'];
     const cats = NL ? [
-      [-3, -2, 'Gesmolten metaal en sulfide', 'ongeveer zo dun als water. Van belang voor planeetkernen en voor ijzervulkanisme op metaalrijke asteroïden.'],
-      [-2, 0, 'Zout-, sulfaat- en carbonatietsmelten', 'zo vloeibaar als water of lichte olie. Zulke dunne lava’s behoren tot de kandidaten voor de lange kanalen op Venus.'],
-      [0, 1, 'Zeer hete, magnesiumrijke lava', 'vloeibaar als siroop.'],
+      [-3, -2, 'Gesmolten metaal en sulfide', 'ongeveer zo dunvloeibaar als water. Van belang voor planeetkernen en voor ijzervulkanisme op metaalrijke asteroïden.'],
+      [-2, 0, 'Zout-, sulfaat- en carbonatietsmelten', 'zo dunvloeibaar als water of lichte olie. Zulke dunvloeibare lava’s behoren tot de kandidaten voor de lange kanalen op Venus.'],
+      [0, 1, 'Zeer hete, magnesiumrijke lava', 'ongeveer zo vloeibaar als siroop.'],
       [1, 3, 'Basaltische lava', 'de meest voorkomende lava op de rotsplaneten, ergens tussen honing en pindakaas in.'],
-      [3, 5, 'Andesitische lava', 'stroef en traag, als dikke pasta.'],
-      [5, 10.01, 'Silicarijke lava', 'zo stroef dat ze zich ophoopt tot dikke koepels in plaats van ver te stromen.'],
+      [3, 5, 'Andesitische lava', 'taaivloeibaar en traag, als dikke pasta.'],
+      [5, 10.01, 'Silicarijke lava', 'zo taai dat ze zich ophoopt tot dikke koepels in plaats van ver te stromen.'],
     ] : [
       [-3, -2, 'Molten metal and sulfide', 'about as thin as water. Relevant to planetary cores and to iron volcanism on metal-rich asteroids.'],
       [-2, 0, 'Salt, sulfate and carbonatite melts', 'as runny as water or light oil. Lavas this fluid are among the candidates for the long channels on Venus.'],
@@ -798,7 +798,7 @@
     function sentence(zz) {
       const Tc = Math.round(venusT(zz)), P = venusP(zz);
       if (NL) {
-        if (zz === 0) return 'Het oppervlak van Venus: ongeveer 460 °C en 92 bar, heet genoeg om lood te smelten en zo zwaar als de oceaan op 900 m diepte. Dit ligt ruim binnen het bereik van het instrument, dat tot 1200 °C en 150 bar (0,015 GPa) gaat.';
+        if (zz === 0) return 'Het oppervlak van Venus: ongeveer 460 °C en 92 bar, heet genoeg om lood te smelten, met een druk als op 900 m diepte in de oceaan. Dit ligt ruim binnen het bereik van het instrument, dat tot 1200 °C en 150 bar (0,015 GPa) gaat.';
         if (inside(Tc, P)) return `Venus op ${zz} km hoogte: ongeveer ${minus(Tc)} °C en ${fmtP(P)} bar. Nog binnen het bereik van het instrument, dus deze laag van de atmosfeer kan rechtstreeks worden nagebootst.`;
         return `Venus op ${zz} km hoogte: ongeveer ${minus(Tc)} °C en ${fmtP(P)} bar. Dit is het wolkengebied, koeler en ijler dan waarvoor het instrument is gebouwd.`;
       }

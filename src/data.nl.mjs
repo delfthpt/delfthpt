@@ -43,12 +43,12 @@ export const questions = [
 // The same order as `intro` in src/data.mjs.
 export const intro = [
   'Welkom! In het TU Delft High-Pressure/Temperature Laboratory for Planetary Materials (hogedruk- en hogetemperatuurlaboratorium voor planetaire materialen) onderzoeken we de fysische en chemische processen die planeten, manen en hun inwendige vormgeven. Door extreme omstandigheden in het laboratorium na te bootsen, bestuderen we hoe planetaire materialen zich gedragen onder de drukken, temperaturen en chemische omgevingen die optreden tijdens het ontstaan en de evolutie van planeten.',
-  'Ons onderzoek combineert experimentele petrologie, hogetemperatuurgeochemie en materiaalkunde om planetaire differentiatie, smelten en kristallisatie, magmareologie, de kringloop van vluchtige elementen en de wisselwerking tussen het inwendige van planeten en hun atmosferen te onderzoeken. Onze experimenten gaan over fundamentele vragen over de evolutie van rotsplaneten zoals Venus, de Aarde en Mars, en over de materialen en processen die van belang zijn voor ijswerelden en andere planetaire lichamen.',
+  'Ons onderzoek combineert experimentele petrologie, hogetemperatuurgeochemie en materiaalkunde om planetaire differentiatie, smelten en kristallisatie, magmareologie, de kringloop van vluchtige elementen en de wisselwerking tussen het inwendige van planeten en hun atmosferen te bestuderen. Onze experimenten richten zich op fundamentele vragen over de evolutie van rotsplaneten zoals Venus, de Aarde en Mars, en op de materialen en processen die van belang zijn voor ijswerelden en andere hemellichamen.',
   'Op het gebied van materiaalkunde en groene staalproductie onderzoeken we hogetemperatuurprocessen, smelteigenschappen en chemische wisselwerkingen die de productie en verwerking van materialen beïnvloeden. Onze experimentele aanpak helpt de verbanden vast te stellen tussen samenstelling, temperatuur, atmosfeer en materiaalgedrag, en levert fundamentele inzichten op voor de ontwikkeling van duurzamere metallurgische processen.',
-  'Het laboratorium brengt gespecialiseerde experimentele faciliteiten samen voor experimenten bij hoge druk en hoge temperatuur, smelten onder gecontroleerde atmosfeer en de karakterisering van de thermische en reologische eigenschappen van planetaire materialen. Door experimentele omstandigheden en chemische samenstellingen systematisch te variëren, krijgen we nieuwe inzichten in processen die in het inwendige van planeten niet direct waarneembaar zijn.',
-  'Het laboratorium is gevestigd binnen de Faculteit Luchtvaart- en Ruimtevaarttechniek van de TU Delft en verbindt fundamenteel experimenteel onderzoek met planetaire exploratie. Onze resultaten helpen waarnemingen van ruimtevaartuigen te interpreteren, modellen van planetaire evolutie te ontwikkelen en ons begrip van werelden buiten de Aarde te vergroten.',
+  'Het laboratorium brengt gespecialiseerde experimentele faciliteiten samen voor experimenten bij hoge druk en hoge temperatuur, het smelten van materialen onder gecontroleerde atmosfeer en de karakterisering van de thermische en reologische eigenschappen van planetaire materialen. Door experimentele omstandigheden en chemische samenstellingen systematisch te variëren, krijgen we nieuwe inzichten in processen die in het inwendige van planeten niet direct waarneembaar zijn.',
+  'Het laboratorium maakt deel uit van de Faculteit Luchtvaart- en Ruimtevaarttechniek van de TU Delft en verbindt fundamenteel experimenteel onderzoek met planetaire exploratie. Onze resultaten helpen waarnemingen van ruimtevaartuigen te interpreteren, modellen van planetaire evolutie te ontwikkelen en ons begrip van werelden buiten de Aarde te vergroten.',
 ];
-export const goal = 'Ons doel is om te begrijpen hoe planetaire materialen zich gedragen onder extreme omstandigheden, en hoe deze processen de werelden vormen die we verkennen.';
+export const goal = 'Ons doel is om te begrijpen hoe planetaire materialen zich gedragen onder extreme omstandigheden, en hoe deze processen de werelden vormgeven die we verkennen.';
 
 export const stats = [
   { label: 'druk in de *piston cylinder*-pers' },
@@ -63,7 +63,7 @@ export const themes = {
     long: 'Hoe sterk verweert de hete, corrosieve atmosfeer van Venus het oppervlak, en wat hebben de vulkanen in de loop van de tijd aan die atmosfeer toegevoegd? We bestuderen vulkanische ontgassing, oppervlakteverwering en de kringloop van vluchtige elementen tussen het inwendige, het oppervlak en de atmosfeer van Venus, ter ondersteuning van missies als EnVision, DAVINCI en VERITAS.' },
   differentiation: { t: 'Planetaire differentiatie',
     d: 'Kernvorming, smelten en kristallisatie in rotsplaneten, manen en asteroïden.',
-    long: 'Kernvorming, de kristallisatie van magmaoceanen en de verdeling van elementen over metaal, sulfide en silicaat vertellen ons hoe rotsachtige hemellichamen zoals de vroege Aarde, de Maan, Mars, Mercurius en Vesta hun gelaagde inwendige en hun huidige samenstelling hebben gekregen.' },
+    long: 'Kernvorming, de kristallisatie van magma-oceanen en de verdeling van elementen over metaal, sulfide en silicaat vertellen ons hoe rotsachtige hemellichamen zoals de vroege Aarde, de Maan, Mars, Mercurius en Vesta hun gelaagde inwendige en hun huidige samenstelling hebben gekregen.' },
   rheology: { t: 'Lavareologie en vulkanisme',
     d: 'Hoe gemakkelijk silicaat-, metaal-, zout- en sulfaatsmelten stromen, en wat dat betekent voor vulkanische processen.',
     long: 'De viscositeit van een smelt bepaalt hoe magma opstijgt, uitbarst en zich verspreidt. We meten het stromingsgedrag van silicaatsmelten en van metaal-, slak-, zout- en sulfaatsmelten bij temperaturen tot 1730 °C en onder gecontroleerde atmosferen, en leveren zo gegevens over de beweeglijkheid van magma en over vulkanische processen.' },
@@ -82,17 +82,17 @@ export const projects = {
     d: '*Volatile Element Cycles on Venus: Implications for the Evolution of Venus’ Greenhouse-Dominated Atmosphere*. Experimenten bij hoge druk en hoge temperatuur en numerieke modellen richten zich op oppervlakteverwering, vulkanische ontgassing en de vroege ontwikkeling van de atmosfeer van Venus.',
     src: 'https://www.tudelft.nl/2023/lr/erc-starting-grant-voor-edgar-steenstra-een-levenslange-droom-van-mij', srcLabel: 'Aankondiging' },
   phosphorus: { name: '*Venus Phosphorus*',
-    d: 'Vulkanische ontgassing van fosfor op Venus en de gevolgen voor de bewoonbaarheid van de wolken. Systematische hogetemperatuurexperimenten naar hoe fosfor ontgast uit Venusachtige lava’s, een mogelijke route waarlangs dit element de wolken kan bereiken.',
+    d: '*Volcanic degassing of phosphorus on Venus and implications for cloud habitability*. Systematische hogetemperatuurexperimenten naar de manier waarop fosfor ontgast uit Venusachtige lava’s, een mogelijke route waarlangs dit element de wolken kan bereiken.',
     srcLabel: 'Subsidiegegevens' },
   atmosphere: { name: '*Venus Atmosphere*',
-    d: 'De atmosferische evolutie van Venus ontrafeld: van laboratoriumexperimenten tot toekomstige missies. Nieuwe experimenten bij extreme druk en temperatuur richten zich op de samenstelling en dynamiek van de lagere atmosfeer van Venus en de wisselwerking met het rotsachtige oppervlak, ter ondersteuning van toekomstige missies zoals DAVINCI.',
+    d: '*Unravelling Venus’ atmospheric evolution: from laboratory experiments to future missions*. Nieuwe experimenten bij extreme druk en temperatuur richten zich op de samenstelling en dynamiek van de lagere atmosfeer van Venus en de wisselwerking met het rotsachtige oppervlak, ter ondersteuning van toekomstige missies zoals DAVINCI.',
     src: 'https://www.tudelft.nl/2026/lr/nwo-financiering-voor-drie-planeetonderzoeksprojecten', srcLabel: 'Aankondiging' },
   canali: { name: '*Probing Venus’ Unique Evolution Through Experiments on the Formation and Development of Canali Channels*',
-    d: 'Onderzoeksinvestering voor aanvullende laboratoriumapparatuur voor experimenteel onderzoek naar het ontstaan en de evolutie van de canali op Venus, met nieuwe inzichten in vulkanische processen en de geologische evolutie van de planeet.' },
+    d: 'Investeringssubsidie voor de aanschaf van aanvullende laboratoriumapparatuur, waarmee het ontstaan en de evolutie van de canali op Venus experimenteel worden onderzocht. Dat levert nieuwe inzichten op in vulkanische processen en in de geologische evolutie van de planeet.' },
   zircons: { name: '*Novel Constraints on Reading the Isotope and Trace-Element Signatures of Hadean Zircons*',
-    d: 'Onderzoeksproject binnen het interdisciplinaire PRELIFE-consortium, gefinancierd door de Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO). Het project combineert experimentele petrologie, geochemie en isotopenanalyse om nieuwe manieren te ontwikkelen om de chemische signaturen te interpreteren die in Hadeïsche zirkonen bewaard zijn gebleven. Door de systematiek van sporenelementen en isotopen in deze oeroude mineralen te onderzoeken, wil het project de omstandigheden en de evolutie van de vroegste aardkorst reconstrueren, en zo nieuw inzicht geven in het ontstaan van een bewoonbare vroege Aarde.' },
+    d: 'Onderzoeksproject binnen het interdisciplinaire PRELIFE-consortium, gefinancierd door de Nederlandse Organisatie voor Wetenschappelijk Onderzoek (NWO). Het project combineert experimentele petrologie, geochemie en isotopenanalyse om nieuwe manieren te ontwikkelen voor het interpreteren van de chemische signaturen die in Hadeïsche zirkonen bewaard zijn gebleven. Door de systematiek van sporenelementen en isotopen in deze oeroude mineralen te onderzoeken, wil het project de omstandigheden en de evolutie van de vroegste aardkorst reconstrueren, en zo nieuw inzicht geven in het ontstaan van een bewoonbare vroege Aarde.' },
   steel: { name: '*Green Steelmaking*',
-    d: 'Hogetemperatuurprocessen, smelteigenschappen en chemische wisselwerkingen die van belang zijn voor duurzamere metallurgische processen.' },
+    d: 'Hogetemperatuurprocessen, smelteigenschappen en chemische wisselwerkingen die van belang zijn voor een duurzamere metallurgie.' },
 };
 
 export const worlds = {
@@ -107,14 +107,14 @@ export const worlds = {
 // The names stay as they are in src/data.mjs, and so do the links that are not listed here.
 export const people = {
   'Dr. Edgar Steenstra': { role: 'Hoofdonderzoeker, universitair docent',
-    bio: 'Edgar is universitair docent in Planetary Exploration aan de Technische Universiteit Delft, gespecialiseerd in experimentele geochemie en planetaire evolutie. Het onderzoek van zijn groep gaat over het ontstaan en de differentiatie van rotsplaneten, de chemische evolutie van het inwendige en de atmosferen van planeten, en de processen die Venus, de Maan en de Aarde vormgeven. Met experimenten bij hoge druk en hoge temperatuur bootst zijn groep extreme planetaire omstandigheden na in het laboratorium, om vulkanische processen, de kringloop van vluchtige elementen en planeetvorming te onderzoeken. Hij leidt de ontwikkeling van gespecialiseerde experimentele faciliteiten aan de TU Delft en draagt bij aan de voorbereiding van toekomstige missies voor planetaire exploratie.',
+    bio: 'Edgar is universitair docent in de sectie Planetary Exploration van de Technische Universiteit Delft, gespecialiseerd in experimentele geochemie en planetaire evolutie. Het onderzoek van zijn groep gaat over het ontstaan en de differentiatie van rotsplaneten, de chemische evolutie van het inwendige en de atmosferen van planeten, en de processen die Venus, de Maan en de Aarde vormgeven. Met experimenten bij hoge druk en hoge temperatuur bootst zijn groep extreme planetaire omstandigheden na in het laboratorium, om vulkanische processen, de kringloop van vluchtige elementen en planeetvorming te onderzoeken. Hij leidt de ontwikkeling van gespecialiseerde experimentele faciliteiten aan de TU Delft en draagt bij aan de voorbereiding van toekomstige missies voor planetaire exploratie.',
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'Geochemie', 'EPMA', 'LA-ICP-MS'],
     links: [['Google Scholar', 'https://scholar.google.nl/citations?user=RnRn5XYAAAAJ&hl=nl'], ['TU Delft-profiel', 'https://www.tudelft.nl/staff/e.s.steenstra']] },
   'Anneke Royakkers, MSc': { role: 'Promovendus',
     bio: 'Anneke is eerstejaars promovendus en bestudeert de chemische signaturen in zirkoonmineralen van de vroege Aarde en de vroege Maan. Zo wil ze beter begrijpen hoe smeltsamenstelling, druk, temperatuur en watergehalte de isotopenfractionering in het mineraal zirkoon beïnvloeden, wat nieuwe informatie geeft over de omgeving in het Hadeïcum. Op dit moment onderzoekt ze wanneer zirkoon kristalliseerde in de magma-oceaan van de Maan, om de ouderdom en de evolutie van de vroege Maan beter te begrijpen. Ze voert experimenten uit bij hoge druk en hoge temperatuur en bestudeert de isotopenfractionering van hoofd- en sporenelementen in zirkoon met geavanceerde geochemische technieken.',
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'Geochemie', 'EPMA-analyses', 'LA-ICP-MS'] },
   'Guus Aerts, MSc': { role: 'Promovendus',
-    bio: 'Guus begon in september 2024 aan zijn promotieonderzoek, na een bachelor en master aan de Vrije Universiteit Amsterdam. Hij studeerde *Geology & Geochemistry*, met de specialisaties *Petrology* en *Planetary Science*, en schreef zijn scriptie bij prof. dr. Wim van Westrenen. Nu werkt hij in Delft in de groep van dr. Steenstra, waar hij met experimenten bij hoge druk en hoge temperatuur vulkanische processen op Venus bestudeert. Zijn huidige onderzoek richt zich op de vulkanische ontgassing van fosfor, carbonaatsmelten als mogelijke bron van de canali op Venus, en de viscositeit van partiële smelten in de korst van Venus.',
+    bio: 'Guus begon in september 2024 aan zijn promotieonderzoek, na zijn bachelor en master aan de Vrije Universiteit Amsterdam. Hij studeerde *Geology & Geochemistry*, met de specialisaties *Petrology* en *Planetary Science*, en schreef zijn scriptie bij prof. dr. Wim van Westrenen. Nu werkt hij in Delft in de groep van dr. Steenstra, waar hij met experimenten bij hoge druk en hoge temperatuur vulkanische processen op Venus bestudeert. Zijn huidige onderzoek richt zich op de vulkanische ontgassing van fosfor, carbonaatsmelten als mogelijke bron van de canali op Venus, en de viscositeit van partiële smelten in de korst van Venus.',
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'Geochemie', 'EPMA'] },
   'Racheda Melloul, MSc': { role: 'Promovendus',
     bio: 'Racheda is een nieuwe promovendus. Haar werk richt zich op het thermodynamische gedrag van *tramp*-elementen (ongewenste elementen die via schroot in het staal komen) bij de productie van groen staal. Haar project onderzoekt hoe deze elementen zich verdelen over gesmolten staal, slak en damp. Daarvoor combineert ze hogetemperatuurexperimenten, in het laboratorium in Delft en bij een industriële partner, met thermodynamische modellering, ter ondersteuning van duurzamere staalproductie. Zulke gegevens worden ook in de planeetwetenschappen gebruikt, en omgekeerd. Ze studeerde *Materials Science and Engineering* aan de National Polytechnic School in Algiers, gevolgd door een researchmaster *Materials for Energy and Transport* aan de Université Paris-Saclay. Voor haar masterscriptie bij het CNRS werkte ze aan de nanostructurering en experimentele karakterisering van thermo-elektrische legeringen. Sindsdien heeft ze bijgedragen aan internationale R&D-projecten in de metallurgie, bijvoorbeeld over de duurzaamheid en integriteit van materialen en over metaal-metaal- en gas-metaalwisselwerkingen voor industriële decarbonisatie.',
@@ -123,8 +123,8 @@ export const people = {
     bio: 'Jaap is derdejaars promovendus en onderzoekt experimenteel de zwavelfluxen tussen de korst en de atmosfeer van Venus. In zijn masterscriptie aan de VU bestudeerde hij of ferrovulkanisme op 16 Psyche mogelijk is.',
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'EPMA-analyse', 'Vulkanisme', 'Verdampingsthermodynamica'] },
   'Dr. Iaroslav Iakubivskyi': { role: 'Postdoctoraal onderzoeker',
-    alt: 'Iaroslav Iakubivskyi in een witte labjas, met een veiligheidsbril omhoog geschoven en een ademhalingsmasker om zijn nek, naast een zuurkast met glazen kolven',
-    bio: 'Dr. Iaroslav Iakubivskyi is een Oekraïense planeetwetenschapper en ruimtetechnoloog die de chemische parameterruimte voor leven wil verruimen: van op water gerichte naar planetaire omgevingen met uiteenlopende oplosmiddelen. Bij het Tartu Observatorium in Estland werkte hij aan (i) experimenten met het elektrische zonnewindzeil en de plasmarem voor de satellieten ESTCube-2 (gelanceerd in 2023) en FORESAIL-1 (gelanceerd in 2022), en (ii) het OPIC-instrument aan boord van de Comet Interceptor-missie (lancering gepland voor 2028–2029). Van 2022 tot 2026 werkte hij aan het MIT met Sara Seager aan de Morning Star Missions naar Venus, waarin hij laboratoriumchemie, instrumenten en veldwerk combineerde. Hij hielp aantonen dat zwavelzuur, waaruit de wolken van Venus bestaan, met stikstofhoudende organische stoffen reageert tot ionische vloeistoffen, een mogelijk oplosmiddel voor leven. Daarnaast ontwikkelde hij de *Venus Cloud Catcher*, werkte hij met de *Autofluorescence Nephelometer* voor de Venussonde van Rocket Lab, en deed hij veldwerk op planetaire analoge locaties, van Kīlauea en Kawah Ijen tot lavatunnels op IJsland en de Azoren. Voor het kunst-wetenschapsproject Proxima Kósmos van het Berggruen Institute ontwierp hij samen met anderen de speculatieve planeet Phaínōterra, en hij gaf een presentatie bij de publieke lancering van het project tijdens het Getty PST Open House in Los Angeles. Nu is hij postdoctoraal onderzoeker aan de TU Delft, waar hij werkt aan de geochemie van het oppervlak en de atmosfeer van Venus en aan planetaire ionische vloeistoffen.',
+    alt: 'Iaroslav Iakubivskyi in een witte labjas, met een omhooggeschoven veiligheidsbril en een ademhalingsmasker om zijn nek, naast een zuurkast met glazen kolven',
+    bio: 'Dr. Iaroslav Iakubivskyi is een Oekraïense planeetwetenschapper en ruimtetechnoloog die de chemische parameterruimte voor leven wil uitbreiden: van omgevingen met water naar planetaire omgevingen met uiteenlopende oplosmiddelen. Bij het Tartu Observatorium in Estland werkte hij aan (i) experimenten met het elektrische zonnewindzeil en de plasmarem voor de satellieten ESTCube-2 (gelanceerd in 2023) en FORESAIL-1 (gelanceerd in 2022), en (ii) het OPIC-instrument aan boord van de Comet Interceptor-missie (lancering gepland voor 2028–2029). Van 2022 tot 2026 was hij verbonden aan het MIT, waar hij met Sara Seager werkte aan de Morning Star Missions naar Venus en laboratoriumchemie, instrumenten en veldwerk combineerde. Hij hielp aantonen dat zwavelzuur, waaruit de wolken van Venus bestaan, met stikstofhoudende organische stoffen reageert tot ionische vloeistoffen, een mogelijk oplosmiddel voor leven. Daarnaast ontwikkelde hij de *Venus Cloud Catcher*, werkte hij met de *Autofluorescence Nephelometer* voor de Venussonde van Rocket Lab, en deed hij veldwerk op planetaire analoge locaties, van Kīlauea en Kawah Ijen tot lavatunnels op IJsland en de Azoren. Voor het kunst-wetenschapsproject Proxima Kósmos van het Berggruen Institute ontwierp hij samen met anderen de speculatieve planeet Phaínōterra, en hij gaf een presentatie bij de publieke lancering van het project tijdens het Getty PST Open House in Los Angeles. Nu is hij postdoctoraal onderzoeker aan de TU Delft, waar hij werkt aan de geochemie van het oppervlak en de atmosfeer van Venus en aan planetaire ionische vloeistoffen.',
     tags: ['Wolken van Venus', 'Ionische vloeistoffen', 'Zwavelzuurchemie', 'Moleculaire spectroscopie', 'Elektronenmicroscopie', 'Ruimte-instrumentatie'] },
 };
 
@@ -146,7 +146,7 @@ export const instruments = {
     text: 'De *Bristol-type* *end-loaded piston cylinder*-pers is een experimenteel hogedrukapparaat waarmee de fysische en chemische eigenschappen van planetaire materialen worden onderzocht onder omstandigheden zoals die in het inwendige van planeten heersen. Het ontwerp maakt experimenten bij hoge druk en hoge temperatuur mogelijk op geologische materialen, waaronder silicaatgesteenten, mineralen en metaallegeringen, tot 3,5 GPa en 1600 °C. Het systeem is geschikt voor onderzoek naar fase-evenwichten, smeltrelaties, mineraalstabiliteit en de chemische verdeling van elementen onder gecontroleerde druk en temperatuur. Het ondersteunt experimentele studies naar planetaire differentiatie, magmavorming en de evolutie van rotsachtige hemellichamen, waaronder de Aarde, Venus, Mars en het inwendige van planeten in bredere zin. Binnen het laboratorium voor planetaire materialen biedt de pers een experimenteel platform om, afhankelijk van het hemellichaam, omstandigheden van ondiep tot diep in het inwendige na te bootsen en de processen te bepalen die het ontstaan en de evolutie van die hemellichamen sturen.',
     vizTitle: 'Hoe diep brengt de pers ons?',
     vizFallback: 'Bij haar maximum van 3,5 GPa bootst de pers de druk na op zo’n 110 km diepte in de Aarde, ongeveer 280 km diep in Mars en ongeveer halverwege het middelpunt van de Maan.',
-    vizNote: 'Dieptes zijn bij benadering en volgen eenvoudige modellen van het inwendige van elk hemellichaam. De grenzen tussen de lagen zijn schematisch. De smalle kolom toont het hele hemellichaam van het oppervlak tot het middelpunt, de brede kolom vergroot het deel dat de pers kan bereiken.' },
+    vizNote: 'Diepten zijn bij benadering en volgen eenvoudige modellen van het inwendige van elk hemellichaam. De grenzen tussen de lagen zijn schematisch. De smalle kolom toont het hele hemellichaam van het oppervlak tot het middelpunt, de brede kolom vergroot het deel dat de pers kan bereiken.' },
   rheometer: { name: 'Anton Paar FRS 1800 gasdichte reometer', short: 'Hogetemperatuurreometer', card: 'Tot 1730 °C onder gecontroleerde atmosfeer',
     alt: 'Het Anton Paar FRS 1800-ovenreometersysteem in de veiligheidsbehuizing, naast de besturingscomputer',
     cap: 'De Anton Paar FRS 1800-reometer.',
@@ -154,13 +154,13 @@ export const instruments = {
     text: 'De Anton Paar FRS 1800 is een geavanceerde rotatiereometer voor hoge temperaturen, ontworpen om de viscositeit en de reologische eigenschappen van gesmolten materialen te meten onder een gecontroleerde atmosfeer. Het systeem meet bij sampletemperaturen tot 1730 °C en is daarmee geschikt voor onderzoek naar het stromingsgedrag van silicaatsmelten, waaronder planetaire magma’s, en van metaal-, slak-, zout- en sulfaatsmelten. De reometer kan zowel rotatie- als oscillatiemetingen uitvoeren, zodat de viscositeit en het visco-elastische gedrag van materialen onder uiteenlopende omstandigheden kunnen worden bepaald. Dankzij de gecontroleerde atmosfeer zijn experimenten in gekozen gasomgevingen mogelijk, waarmee de invloed van de samenstelling van de atmosfeer op smelteigenschappen kan worden onderzocht. Binnen het laboratorium voor planetaire materialen wordt de reometer gebruikt om het reologische gedrag van planetaire materialen bij hoge temperaturen te bepalen, met experimentele gegevens over de beweeglijkheid van magma, vulkanische processen en de evolutie van het (ondiepe) inwendige van planeten.',
     vizTitle: 'Hoe stroomt een smelt op een andere wereld?',
     vizFallback: 'De viscositeit bepaalt of een smelt de helling af raast of nauwelijks beweegt. Dezelfde lava stroomt langzamer waar de zwaartekracht zwakker is.',
-    vizNote: 'Stroomtijden zijn schattingen voor een laag smelt van 1 m dik op een helling van 1°: laminaire stroming voor stroperige smelten, en de grens die turbulentie stelt voor dunne. Ze geven alleen de orde van grootte aan, want echte lava koelt onderweg af en wordt stroever. In het instrument wordt de snelheid van de spindel aangepast aan de smelt. Het inzetje houdt één snelheid aan, zodat de gemeten spanning te vergelijken is.' },
+    vizNote: 'Stroomtijden zijn schattingen voor een laag smelt van 1 m dik op een helling van 1°: laminaire stroming voor taaivloeibare smelten, en de grens die turbulentie stelt voor dunvloeibare. Ze geven alleen de orde van grootte aan, want echte lava koelt onderweg af en wordt taaier. In het instrument wordt de snelheid van de spindel aangepast aan de smelt. Het inzetje houdt één snelheid aan, zodat de gemeten spanning te vergelijken is.' },
   sta: { name: 'Linseis STA HP3 TGA-DSC “*Venus Surface Simulator*”', short: '*Venus Surface Simulator*', card: 'Tot 1200 °C en 150 bar',
     alt: 'De Linseis STA HP3-thermoanalysator op een stenen werkbank, met de gasleidingen en besturingseenheden eronder',
     cap: 'De Linseis STA HP3, de “*Venus Surface Simulator*”.',
     extra: {
       'venus-surface-simulator-vessel.jpg': { short: 'Detail', alt: 'Detailopname van het instrument: een grijs metalen blok met een cilindrische kop waarop een waarschuwingslabel zit',
-        cap: 'Detailopname van de *Venus Surface Simulator*. Het label waarschuwt dat alle vocht moet worden verwijderd vóór experimenten met CO₂, vanwege het risico op corrosie.' },
+        cap: 'Detailopname van de *Venus Surface Simulator*. Het label waarschuwt dat al het vocht moet worden verwijderd vóór experimenten met CO₂, vanwege het risico op corrosie.' },
     },
     specs: [['Tot 1200 °C', 'temperatuur'], ['Tot 150 bar', 'druk'], ['TGA en DSC', 'massa en warmtestroom tegelijk']],
     text: 'De LINSEIS STA HP3 is een systeem voor simultane thermische analyse, ontworpen om de thermische eigenschappen en het gedrag van materialen te onderzoeken onder gecontroleerde experimentele omstandigheden, tot 1200 °C en 150 bar. Door thermogravimetrische analyse (TGA) te combineren met differentiële scanningcalorimetrie (DSC) meet het instrument veranderingen in de massa van een sample en in de warmtestroom als functie van temperatuur en tijd. Zo kunnen thermische stabiliteit, ontleding, oxidatie, faseovergangen en endotherme of exotherme reacties worden gekarakteriseerd. Door het hoge temperatuurbereik is het instrument geschikt voor onderzoek aan geologische en planetaire materialen, waaronder mineralen, gesteenten en synthetische analogen, onder een gecontroleerde atmosfeer. De vijandige omstandigheden aan het oppervlak van Venus kunnen zelfs rechtstreeks in de opstelling worden nagebootst. Binnen het laboratorium voor planetaire materialen ondersteunt het instrument studies naar de thermische evolutie en chemische stabiliteit van planetaire materialen, en helpt het processen te bepalen zoals mineraalomzettingen, het vrijkomen van vluchtige stoffen en hogetemperatuurreacties die van belang zijn voor het inwendige en het oppervlak van planeten.',
@@ -177,7 +177,7 @@ export const instruments = {
     text: 'De gasmengoven van Carbolite Gero is een experimenteel hogetemperatuursysteem, ontworpen om het gedrag van planetaire materialen onder een gecontroleerde atmosfeer te onderzoeken. Door nauwkeurige temperatuurregeling te combineren met een geregelde gastoevoer maakt de oven experimenten mogelijk in atmosferen met een op maat gekozen chemische samenstelling en zuurstoffugaciteit (fO₂, *oxygen fugacity*). Afhankelijk van de experimentele opstelling kan het systeem met verschillende gassen werken, waaronder CO₂, CO, SO₂ en inerte gassen. Zo kunnen de effecten van de samenstelling van de atmosfeer en van redoxomstandigheden op smelten, mineraalstabiliteit, oxidatie, reductie en wisselwerkingen tussen gas en smelt worden onderzocht. Binnen het laboratorium voor planetaire materialen ondersteunt de oven experimentele simulaties van omgevingen die van belang zijn voor rotsplaneten, waaronder de CO₂-rijke atmosfeer van Venus. De oven biedt een platform voor onderzoek naar chemische processen bij hoge temperatuur, de stabiliteit van planetaire materialen en wisselwerkingen tussen silicaatsmelten en gecontroleerde gasatmosferen.',
     vizTitle: 'Het gas van een andere wereld mengen',
     vizFallback: 'De verhouding tussen CO₂ en CO in de oven bepaalt hoe oxiderend het gas is. Verschillende mengsels komen overeen met het inwendige van de Maan, Mars of de Aarde.',
-    vizNote: 'De zuurstoffugaciteit is berekend voor ideale CO₂–CO-mengsels bij 1 bar, de druk waarbij de oven werkt, en weergegeven ten opzichte van de ijzer-wüstietbuffer (IW) en de kwarts-fayaliet-magnetietbuffer (QFM) bij 1 bar. De drukschuif verschuift alleen deze twee referentielijnen, naar Frost (1991), om te laten zien hoe ze in een planeet verschuiven. De planetaire bereiken zijn indicatieve waarden uit de literatuur.',
+    vizNote: 'De zuurstoffugaciteit is berekend voor ideale CO₂–CO-mengsels bij 1 bar, de druk waarbij de oven werkt, en weergegeven ten opzichte van de ijzer-wüstietbuffer (IW) en de kwarts-fayaliet-magnetietbuffer (QFM) bij 1 bar. De drukschuif verplaatst alleen deze twee referentielijnen, naar Frost (1991), om te laten zien hoe ze in een planeet verschuiven. De planetaire bereiken zijn indicatieve waarden uit de literatuur.',
     explain: { t: 'Wat is zuurstoffugaciteit?', p: [
       'Zuurstoffugaciteit (fO₂, *oxygen fugacity*) geeft aan hoeveel zuurstof beschikbaar is om te reageren, uitgedrukt als de druk die zuurstofgas zou hebben in evenwicht met het materiaal. Ze bepaalt bijvoorbeeld of ijzer voorkomt als metaal, als FeO of als Fe₂O₃.',
       'In een gas bepaalt het mengsel haar rechtstreeks: hier de verhouding tussen CO₂ en CO. Een smelt neemt de waarde van het omringende gas over en legt die vast in de verhouding tussen Fe²⁺ en Fe³⁺. In vaste stoffen leggen reacties tussen mineralen haar vast, zoals ijzer met wüstiet (IW) of kwarts en fayaliet met magnetiet (QFM). Daarom dienen deze combinaties van mineralen als referentielijnen.',
@@ -188,7 +188,7 @@ export const clouds = {
   text: [
     'Tussen ongeveer 48 en 70 km boven het oppervlak is Venus gehuld in wolken van geconcentreerd zwavelzuur. Rond 55 km zijn temperatuur en druk vergelijkbaar met die aan het aardoppervlak, wat deze laag tot een belangrijk doel maakt voor toekomstige atmosfeersondes.',
     'Laboratoriumexperimenten hebben aangetoond dat zwavelzuur stikstofhoudende organische verbindingen kan oplossen en, zodra het overtollige zuur verdampt, een ionische vloeistof achterlaat: een zout dat over een groot temperatuurbereik vloeibaar blijft en nauwelijks verdampt. In het laboratorium testen we zulke vloeistoffen onder omstandigheden die van belang zijn voor de wolken van Venus.',
-    'Wat gebeurt er als zo’n vloeistof met water in aanraking komt? Experimenten en simulaties laten zien dat een waterstofsulfaat-ionische vloeistof gelijkmatig water opneemt tot er ongeveer drie watermoleculen per ionenpaar zijn. Bij meer water lost ze niet zomaar op: ze vormt aggregaten van ongeveer 10 nanometer groot die in het water blijven bestaan (Iakubivskyi et al. 2025).',
+    'Wat gebeurt er als zo’n vloeistof met water in aanraking komt? Experimenten en simulaties laten zien dat een ionische vloeistof op basis van waterstofsulfaat gelijkmatig water opneemt tot er ongeveer drie watermoleculen per ionenpaar zijn. Bij meer water lost ze niet zomaar op: ze vormt aggregaten van ongeveer 10 nanometer groot die in het water blijven bestaan (Iakubivskyi et al. 2025).',
   ],
   photo: { alt: 'Een hoopje roestkleurige grond met donkere, glanzende druppels aan de rand',
     cap: 'Druppels van een ionische vloeistof op gesimuleerde Marsbodem.' },
@@ -198,7 +198,7 @@ export const clouds = {
 
 export const facilities = {
   title: 'Samplevoorbereiding, gedeelde faciliteiten en eigen fabricage',
-  lead: 'Experimenten vragen meer dan de hoofdinstrumenten. Samples worden aan onze eigen werkbank voorbereid en opgeslagen en geanalyseerd met de gedeelde instrumenten van de faculteit, en onderdelen op maat maken we zelf.',
+  lead: 'Experimenten vragen meer dan de hoofdinstrumenten. Samples worden aan onze eigen werkbank voorbereid en opgeslagen, en geanalyseerd met de gedeelde instrumenten van de faculteit. Onderdelen op maat maken we zelf.',
   photo: { alt: 'Een laboratoriumwerkbank met een droogoven, een stereomicroscoop en twee hoge opbergkasten',
     cap: 'De werkbank voor samplevoorbereiding, met een droogoven, een stereomicroscoop, exsiccatoren en sampleopslag.' },
   groups: [
@@ -216,11 +216,11 @@ export const facilities = {
 export const news = {
   'https://www.tudelft.nl/en/2026/lr/nwo-funding-for-three-planetary-science-projects': { date: 'februari 2026', t: 'NWO-financiering voor onderzoek naar de lagere atmosfeer van Venus',
     url: 'https://www.tudelft.nl/2026/lr/nwo-financiering-voor-drie-planeetonderzoeksprojecten',
-    d: 'Een van drie planeetwetenschappelijke projecten die zijn gefinancierd via het NWO-programma voor het gebruik van ruimte-infrastructuur.' },
+    d: 'Een van de drie planeetonderzoeksprojecten die NWO financiert via het programma Gebruik van ruimte-infrastructuur voor aardobservatie- en planeetonderzoek (GO).' },
   'https://delta.tudelft.nl/en/article/130-kilometers-deep-into-the-earths-crust-in-a-new-laboratory-in-delft': { date: 'december 2025', t: 'Delta bezoekt het nieuwe planetaire laboratorium',
     url: 'https://delta.tudelft.nl/article/130-kilometer-diep-de-aardkorst-in-in-een-nieuw-lab-in-delft',
-    d: 'De universiteitskrant bericht over het pas geopende laboratorium met de pers, de reometer en de gasmengopstelling.' },
-  'https://tudelft.nl/en/staff/e.s.steenstra': { date: 'maart 2025', t: 'Vening Meinesz-prijs voor Edgar Steenstra',
+    d: 'Het universiteitsblad bericht over het pas geopende laboratorium met de pers, de reometer en de gasmengopstelling.' },
+  'https://tudelft.nl/en/staff/e.s.steenstra': { date: 'maart 2025', t: 'Vening Meinesz Prijs voor Edgar Steenstra',
     url: 'https://www.tudelft.nl/staff/e.s.steenstra',
     d: 'Toegekend voor onderzoek naar het ontstaan en de evolutie van planeten, in het bijzonder Venus en de Maan.' },
   'https://tudelft.nl/en/2023/lr/erc-starting-grant-for-edgar-steenstra-a-lifelong-dream-of-mine': { date: 'september 2023', t: 'ERC *Starting Grant* voor het project VenusVolAtmos',
@@ -254,7 +254,7 @@ export const scan = {
     plan: { name: 'Van boven',
       text: 'De ruimte recht van boven gezien. De ramen zitten onderaan en de deur bovenaan. Het werkeiland met de pers staat in het midden, de andere instrumenten staan langs de muren.' },
     press: { name: instruments.press.short, alt: instruments.press.alt, more: 'Meer over de pers',
-      text: 'De pers staat aan het eind van het werkeiland in het midden van de ruimte: een blauw frame op stalen kolommen, met de hoge witte kast voor de meters en de bediening ernaast. Ze perst en verhit een sample tot de omstandigheden in een planeet, tot 3,5 GPa en 1600 °C.' },
+      text: 'De pers staat aan het eind van het werkeiland in het midden van de ruimte: een blauw frame op stalen kolommen, met de hoge witte kast voor de meters en de bediening ernaast. Ze perst en verhit een sample tot omstandigheden zoals in het inwendige van een planeet: maximaal 3,5 GPa en 1600 °C.' },
     rheometer: { name: 'Reometer', alt: instruments.rheometer.alt, more: 'Meer over de reometer',
       text: 'De reometer staat bij de ramen in een veiligheidsbehuizing van gaas, naast het bureau met de besturingscomputer. Hij meet hoe gemakkelijk een smelt stroomt, bij temperaturen tot 1730 °C en in een gekozen gas.' },
     sta: { name: instruments.sta.short, alt: instruments.sta.alt, more: 'Meer over de *Venus Surface Simulator*',
@@ -273,7 +273,7 @@ export const funders = [
   'Materials innovation institute (M2i)',
 ];
 
-export const euStatement = 'Gefinancierd door de Europese Unie. De hier geuite standpunten en meningen zijn echter uitsluitend die van de auteur(s) en weerspiegelen niet noodzakelijk die van de Europese Unie of het Uitvoerend Agentschap van de Europese Onderzoeksraad. Noch de Europese Unie, noch de subsidieverlenende autoriteit kan ervoor verantwoordelijk worden gehouden.';
+export const euStatement = 'Gefinancierd door de Europese Unie. De hier geuite ideeën en meningen komen echter uitsluitend voor rekening van de auteur(s) en geven niet noodzakelijkerwijs de ideeën of meningen van de Europese Unie of het Uitvoerend Agentschap Europese Onderzoeksraad weer. Noch de Europese Unie, noch de steunverlenende autoriteit kan ervoor aansprakelijk worden gesteld.';
 
 // By the English name in src/data.mjs.
 export const funderLogos = {
@@ -332,10 +332,10 @@ export const ui = {
   Worlds: 'Werelden',
   'From the laboratory to other planets': 'Van het laboratorium naar andere planeten',
   'One set of instruments, many destinations. The same experiment means something different on each body, because gravity, composition and atmosphere all change the answer.':
-    'Eén set instrumenten, veel bestemmingen. Hetzelfde experiment betekent op elk hemellichaam iets anders, omdat zwaartekracht, samenstelling en atmosfeer allemaal het antwoord veranderen.',
+    'Eén set instrumenten, veel bestemmingen. Hetzelfde experiment betekent op elk hemellichaam iets anders, omdat zwaartekracht, samenstelling en atmosfeer allemaal de uitkomst beïnvloeden.',
   'The instruments': 'De instrumenten',
   Latest: 'Laatste nieuws',
-  'All news': 'Alle nieuws',
+  'All news': 'Al het nieuws',
   'Work with us': 'Werk met ons samen',
   'For questions about the laboratory, collaborations or student projects, please get in touch.': 'Neem contact met ons op voor vragen over het laboratorium, samenwerkingen of studentprojecten.',
 
@@ -360,7 +360,7 @@ export const ui = {
   'Equipment and experiments': 'Apparatuur en experimenten',
   'A solar system of conditions in one laboratory': 'Een zonnestelsel aan omstandigheden in één laboratorium',
   'Each instrument recreates one part of a planet: the pressure of its interior, the flow of its lavas, the heat and weight of its atmosphere, or the chemistry of its gases. Each illustration plays by itself. Use the controls under it to see which world an experiment corresponds to, and press Play to let it run again.':
-    'Elk instrument bootst één deel van een planeet na: de druk in het inwendige, de stroming van de lava’s, de hitte en het gewicht van de atmosfeer, of de chemie van de gassen. Elke illustratie speelt vanzelf af. Gebruik de knoppen eronder om te zien met welke wereld een experiment overeenkomt, en druk op Afspelen om de illustratie opnieuw te laten lopen.',
+    'Elk instrument bootst één deel van een planeet na: de druk in het inwendige, de stroming van de lava’s, de hitte en het gewicht van de atmosfeer, of de chemie van de gassen. Elke illustratie loopt vanzelf. Gebruik de knoppen en schuiven eronder om te zien met welke wereld een experiment overeenkomt, en druk op Afspelen om de illustratie opnieuw te laten lopen.',
   'On this page': 'Op deze pagina',
   'Venus clouds': 'Wolken van Venus',
   'Shared facilities': 'Gedeelde faciliteiten',
@@ -398,19 +398,22 @@ export const ui = {
   'Work by Iaroslav Iakubivskyi and co-authors. His complete list is on': 'Werk van Iaroslav Iakubivskyi en coauteurs. Zijn volledige lijst staat op',
   'Space missions, instruments and field analogues': 'Ruimtemissies, instrumenten en analoge veldlocaties',
   'Earlier work by Iaroslav Iakubivskyi and co-authors, from the Comet Interceptor mission to electric solar wind sails and nanospacecraft.':
-    'Eerder werk van Iaroslav Iakubivskyi en coauteurs, van de Comet Interceptor-missie tot elektrische zonnewindzeilen en nanoruimtevaartuigen.',
+    'Eerder werk van Iaroslav Iakubivskyi en coauteurs, van de Comet Interceptor-missie tot elektrische zonnewindzeilen en nanosatellieten.',
   'Show all {n} papers': 'Alle {n} artikelen tonen',
   'Show fewer': 'Minder tonen',
-  '{n} papers, scroll to see all': '{n} artikelen, scroll om alles te zien',
+  '{n} papers, scroll to see all': '{n} artikelen, scrol om alles te zien',
+  // a note after "et al." in a list of authors
+  '{n} authors': '{n} auteurs',
+  '{n} authors, including {name}': '{n} auteurs, onder wie {name}',
 
   // news page
   'News from the {name}.': 'Nieuws van het {name}.',
   'Announcements and coverage of the laboratory.': 'Aankondigingen en berichtgeving over het laboratorium.',
 
   // virtual tour page
-  'A 3D scan of the {name}: turn the model of the laboratory and find its instruments.': 'Een 3D-scan van het {name}: draai het model van het laboratorium en vind de instrumenten.',
+  'A 3D scan of the {name}: turn the model of the laboratory and find its instruments.': 'Een 3D-scan van het {name}: draai het model van het laboratorium en zoek de instrumenten op.',
   'Step inside the laboratory': 'Stap binnen in het laboratorium',
-  'Turn a 3D scan of the laboratory, zoom in, and find the instruments. Press Play for a short tour.': 'Draai een 3D-scan van het laboratorium, zoom in en vind de instrumenten. Druk op Afspelen voor een korte tour.',
+  'Turn a 3D scan of the laboratory, zoom in, and find the instruments. Press Play for a short tour.': 'Draai een 3D-scan van het laboratorium, zoom in en zoek de instrumenten op. Druk op Afspelen voor een korte tour.',
   'Views of the laboratory': 'Aanzichten van het laboratorium',
   'In the lab': 'In het lab',
 
@@ -419,7 +422,7 @@ export const ui = {
   'Get in touch': 'Neem contact op',
   'Questions about the laboratory, collaborations or student projects are welcome.': 'Vragen over het laboratorium, samenwerkingen of studentprojecten zijn welkom.',
   'Your message goes by email to the lab team: {names}. You can also send it to one of them only. Whoever receives it will answer by email.':
-    'Uw bericht gaat per e-mail naar het labteam: {names}. U kunt het ook naar één van hen sturen. Wie het ontvangt, antwoordt per e-mail.',
+    'Uw bericht gaat per e-mail naar het labteam: {names}. U kunt het ook alleen naar één van hen sturen. Wie het ontvangt, antwoordt per e-mail.',
   and: 'en',
   To: 'Aan',
   'The whole lab team': 'Het hele labteam',

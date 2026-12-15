@@ -7,7 +7,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased;overflow-wrap:break-word}
 img{max-width:100%;height:auto;display:block}
 a{color:var(--accent2);text-decoration:none}
 a:hover{text-decoration:underline}
@@ -22,8 +22,8 @@ p{margin:0 0 1em}
 
 /* header */
 .site-header{position:sticky;top:0;z-index:50;background:rgba(11,14,20,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-.site-header .wrap{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:.01em}
+.site-header .wrap{display:flex;align-items:center;min-height:64px;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--ink);font-weight:600;letter-spacing:.01em;margin-right:auto}
 .brand:hover{text-decoration:none}
 .brand svg{flex:none}
 .brand small{display:block;font-weight:400;color:var(--muted);font-size:.72rem;letter-spacing:.04em}
@@ -32,7 +32,15 @@ p{margin:0 0 1em}
 .nav a:hover{background:var(--panel);text-decoration:none}
 .nav a[aria-current=page]{color:var(--accent)}
 .nav-toggle{display:none;background:none;border:1px solid var(--line);color:var(--ink);border-radius:8px;padding:8px 12px;font:inherit}
-@media(max-width:1040px){
+/* language switch at the top right: EN | NL */
+.lang{display:flex;align-items:center;flex:none;font-size:.78rem;font-weight:500;letter-spacing:.08em}
+.lang a{color:var(--muted);padding:6px 8px;line-height:1.2}
+.lang a+a{border-left:1px solid var(--line)}
+.lang a:hover{color:var(--ink);text-decoration:none}
+.lang a[aria-current]{color:var(--ink)}
+/* the menu and the language switch: a little closer together up to 1240 px, and under the Menu button up to 1100 px (the Dutch menu is the wider one) */
+@media(max-width:1240px){.nav a{padding:8px 8px}}
+@media(max-width:1100px){
   .nav-toggle{display:block}
   .nav{display:none;position:absolute;left:0;right:0;top:64px;background:var(--bg2);border-bottom:1px solid var(--line);padding:8px 16px;flex-direction:column}
   .nav.open{display:flex}
@@ -202,6 +210,14 @@ footer ul{list-style:none;padding:0;margin:0}
 ul.plain{padding-left:1.1em;margin:0 0 1em}
 .brand span{line-height:1.2}
 @media(max-width:480px){.brand small{display:none}}
+/* phones: a little less room around the Menu button and the language switch, so that the name stays on one line */
+@media(max-width:420px){
+  .site-header .wrap{gap:8px}
+  .brand{gap:8px}
+  .brand svg{width:30px;height:30px}
+  .nav-toggle{padding:6px 10px}
+  .lang a{padding:6px 6px}
+}
 
 /* review mode: marks are hidden for visitors */
 .todo{display:none}

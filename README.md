@@ -2,11 +2,11 @@
 
 The website of the TU Delft High-Pressure/Temperature Laboratory for Planetary Materials, published at [delfthpt.com](https://delfthpt.com).
 
-It is a plain static site with no dependencies. All text lives in one file, and the site rebuilds and publishes itself about a minute after every change to the `main` branch.
+It is a plain static site with no dependencies. All text lives in two files, one for English and one for Dutch, and the site rebuilds and publishes itself about a minute after every change to the `main` branch.
 
 ## Changing the text
 
-Everything a visitor reads is in [`src/data.mjs`](src/data.mjs): the introduction, research themes, projects, people, instruments, shared facilities, publications, news and contact details.
+Everything a visitor reads is in [`src/data.mjs`](src/data.mjs): the introduction, research themes, projects, people, instruments, shared facilities, publications, news and contact details. The same texts in Dutch are in [`src/data.nl.mjs`](src/data.nl.mjs) (see "The Dutch pages" below): when you change a text, change its Dutch version too.
 
 1. Open `src/data.mjs` on GitHub and click the pencil icon.
 2. Edit the text between the quotation marks. Keep the quotation marks and commas as they are.
@@ -30,8 +30,24 @@ Typical edits:
 | Change the texts, the views or the labels of the 3D model | `scan` (see "The virtual tour" below) |
 | Change the funder logos at the bottom of every page | `funderLogos`, and the acknowledgement text in `funders` and `euStatement` |
 | Change the rotating questions on the home page | the `questions` list |
+| Change a Dutch text | the same place in `src/data.nl.mjs` |
 
 A list of publications with more than five entries shows about five of them in a frame that scrolls, with a button that opens the whole list. This happens by itself.
+
+## The Dutch pages
+
+Every page is also published in Dutch, under `/nl/`: `delfthpt.com/nl/people` is the Dutch People page. English is the default. The **EN | NL** switch at the top right of every page leads to the same page in the other language, and to the same place on it.
+
+The Dutch texts are in [`src/data.nl.mjs`](src/data.nl.mjs). The build lays them over the English texts: everything that is not a text (photos, numbers, addresses of links, the lists of publications) comes from `src/data.mjs`. A new person, photo or paper is therefore added once, in `src/data.mjs`, and only its words go into `src/data.nl.mjs`.
+
+- A text without a Dutch version appears in English on the Dutch page, and `node build.mjs` names it in lines that start with `Dutch:`. The same lines are in the log of the **Publish site** run under **Actions**.
+- Lists are matched by a key, not by their order: people by their English `name`, photos by their file name, news by the English address of the article, the views of the 3D model by `key`, and themes, projects, worlds and instruments by `id`. Lists without keys (the questions, specifications and paragraphs) are given in full, in the same order as the English ones.
+- English words on the Dutch pages are written between asterisks, `*like this*`, and shown in italics: English names of instruments, study programmes, grant schemes and titles. Names of people, places, organisations, brands and missions are written without asterisks. Publications and the titles of projects stay in English.
+- `ui` holds the fixed words of the layout (menu, buttons, headings), with the English words as the key. `breaks` lists long words that may be broken on a narrow screen, with `|` where they may break; a hyphen appears only where a word is actually broken.
+- The texts inside the illustrations, the 3D tour, the large view of photos and the messages of the contact form are in the files in `public/js`, next to their English versions (in `viz.js` as `T('English', 'Nederlands')`).
+- The contact form sends the English topic in both languages, so the list `TOPICS` in `worker/mail.js` stays English. Mail from the Dutch page reaches the lab with the same English labels; only the visitor's own message is in Dutch.
+
+The lab reviewed the translation in December 2026, in the shared document "Dutch version of delfthpt.com".
 
 ## Adding photos
 
@@ -179,11 +195,12 @@ node build.mjs      # writes the site to ./dist
 node preview.mjs    # shows it the way GitHub Pages does; then open http://localhost:8000
 ```
 
-Page addresses have no `.html`: the People page is `delfthpt.com/people`. The files are still written as `people.html`, GitHub Pages serves them under the short address, and an old address that ends in `.html` is shortened in the browser. Links between pages are written as `/people`, so the site has to be opened through `preview.mjs` (or any server that maps `/people` to `people.html`), not by opening the files from the folder.
+Page addresses have no `.html`: the People page is `delfthpt.com/people`, and in Dutch `delfthpt.com/nl/people`. The files are still written as `people.html`, GitHub Pages serves them under the short address, and an old address that ends in `.html` is shortened in the browser. Links between pages are written as `/people`, so the site has to be opened through `preview.mjs` (or any server that maps `/people` to `people.html`), not by opening the files from the folder.
 
 | Path | What it is |
 | --- | --- |
-| `src/data.mjs` | all text content |
+| `src/data.mjs` | all text content, in English |
+| `src/data.nl.mjs` | the Dutch texts, laid over the English ones (see "The Dutch pages") |
 | `build.mjs` | page layouts and the generator |
 | `public/css/site.css` | styles |
 | `preview.mjs` | a small server to look at the built site on your own computer |

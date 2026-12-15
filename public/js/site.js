@@ -3,6 +3,15 @@
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const NL = document.documentElement.lang === 'nl'; // the Dutch pages, under /nl/
+  // Text with English words between asterisks, as on the Dutch pages: the English words are shown in italics.
+  const rich = (node, text) => {
+    node.textContent = '';
+    String(text).split('*').forEach((part, k) => {
+      if (!part) return;
+      if (k % 2) { const i = document.createElement('i'); i.lang = 'en'; i.textContent = part; node.append(i); } else node.append(part);
+    });
+  };
 
   /* ---- mobile navigation ---- */
   const toggle = document.querySelector('.nav-toggle');
@@ -13,6 +22,11 @@
       toggle.setAttribute('aria-expanded', String(open));
     });
   }
+
+  /* ---- language switch: the other language opens at the same place on the page ---- */
+  document.querySelectorAll('.lang a').forEach((a) => a.addEventListener('click', () => {
+    if (location.hash) a.setAttribute('href', a.getAttribute('href').split('#')[0] + location.hash);
+  }));
 
   /* ---- keep review mode while moving between pages ---- */
   if (document.documentElement.classList.contains('review')) {
@@ -39,7 +53,7 @@
 
   /* ---- animated counters ---- */
   const counters = document.querySelectorAll('[data-count]');
-  const fmt = (v, dec) => (dec ? v.toFixed(dec) : String(Math.round(v)));
+  const fmt = (v, dec) => { const s = dec ? v.toFixed(dec) : String(Math.round(v)); return NL ? s.replace('.', ',') : s; }; // 3,5 in Dutch
   if ('IntersectionObserver' in window && !reduce) {
     const io = new IntersectionObserver((entries) => {
       for (const e of entries) {
@@ -183,7 +197,7 @@
       const a = group[at], thumb = a.querySelector('img');
       img.src = a.getAttribute('href');
       img.alt = thumb ? thumb.alt : '';
-      cap.textContent = a.dataset.cap || '';
+      rich(cap, a.dataset.cap || '');
       prev.hidden = next.hidden = group.length < 2;
       count.textContent = group.length > 1 ? `${at + 1} / ${group.length}` : '';
     };
@@ -195,13 +209,13 @@
       if (opener) opener.focus();
     };
     const build = () => {
-      box = make('div', 'lightbox', 'Photo, enlarged');
+      box = make('div', 'lightbox', NL ? 'Foto, vergroot' : 'Photo, enlarged');
       box.setAttribute('role', 'dialog');
       box.setAttribute('aria-modal', 'true');
       box.hidden = true;
-      close = make('button', 'lb-close', 'Close', '×');
-      prev = make('button', 'lb-prev', 'Previous photo', '‹');
-      next = make('button', 'lb-next', 'Next photo', '›');
+      close = make('button', 'lb-close', NL ? 'Sluiten' : 'Close', '×');
+      prev = make('button', 'lb-prev', NL ? 'Vorige foto' : 'Previous photo', '‹');
+      next = make('button', 'lb-next', NL ? 'Volgende foto' : 'Next photo', '›');
       const fig = make('figure');
       img = make('img');
       cap = make('figcaption');

@@ -14,7 +14,10 @@
 
    Play runs a tour: the model turns slowly, then the camera visits each instrument and rests there. Turning the
    model, zooming or choosing a view stops the tour, and Play starts it again. For visitors who have asked their
-   device for reduced motion nothing moves by itself until they press Play, and the camera jumps instead of flying. */
+   device for reduced motion nothing moves by itself until they press Play, and the camera jumps instead of flying.
+
+   On the Dutch page (/nl/tour) the words of this script are Dutch. The labels of the views come from the page; on
+   the Dutch page English words in them are written between asterisks and shown in italics. */
 (() => {
   'use strict';
   const root = document.getElementById('tour-embed');
@@ -26,6 +29,7 @@
   if (!stage || !gl || !window.fetch || typeof DecompressionStream === 'undefined') return;
 
   const S = JSON.parse(root.dataset.scan);
+  const NL = document.documentElement.lang === 'nl';
   const DEG = Math.PI / 180;
   const FOV = 34 * DEG;                 // angle of view over the shorter side of the picture
   const BG = [7 / 255, 10 / 255, 16 / 255];
@@ -41,6 +45,12 @@
   const lerp = (a, b, u) => a + (b - a) * u;
   const ease = (u) => (u < 0.5 ? 2 * u * u : 1 - 2 * (1 - u) * (1 - u));
   const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+  // A label with English words between asterisks (on the Dutch page): the English words in italics.
+  const rich = (tag, text) => {
+    const n = el(tag);
+    String(text).split('*').forEach((part, k) => { if (part) n.append(k % 2 ? Object.assign(el('i', '', part), { lang: 'en' }) : part); });
+    return n;
+  };
 
   /* ---------- the page around the model ---------- */
   const views = S.views;
@@ -48,7 +58,8 @@
   const buttons = Array.from(root.querySelectorAll('.bar button[data-key]'));
   const infos = Array.from(root.querySelectorAll('.scan-info'));
   canvas.setAttribute('role', 'img');
-  canvas.setAttribute('aria-label', 'The laboratory as a 3D model. Use the buttons below it to choose a view, or the arrow keys to turn it.');
+  canvas.setAttribute('aria-label', NL ? 'Het laboratorium als 3D-model. Kies een aanzicht met de knoppen eronder, of draai het model met de pijltjestoetsen.'
+    : 'The laboratory as a 3D model. Use the buttons below it to choose a view, or the arrow keys to turn it.');
   canvas.tabIndex = 0;
   stage.append(canvas);
   const labels = el('div', 'scan-spots');
@@ -56,7 +67,7 @@
   const spots = views.filter((v) => v.spot).map((v, i) => {
     const b = el('button', 'scan-spot'), stem = el('i', 'scan-stem');
     b.type = 'button';
-    b.append(el('b', '', String(i + 1)), el('span', '', v.label));
+    b.append(el('b', '', String(i + 1)), rich('span', v.label));
     b.addEventListener('click', () => choose(v.key));
     labels.prepend(stem);
     labels.append(b);
@@ -64,15 +75,15 @@
   });
   const note = el('div', 'scan-note');
   note.setAttribute('role', 'status');
-  const noteText = el('span', '', 'Loading the 3D model');
+  const noteText = el('span', '', NL ? '3D-model wordt geladen' : 'Loading the 3D model');
   const meter = el('i');
   note.append(noteText, meter);
   stage.append(note);
   const zoomBox = el('div', 'scan-zoom');
   const zin = el('button', '', '+'), zout = el('button', '', '−');
   zin.type = zout.type = 'button';
-  zin.setAttribute('aria-label', 'Zoom in');
-  zout.setAttribute('aria-label', 'Zoom out');
+  zin.setAttribute('aria-label', NL ? 'Inzoomen' : 'Zoom in');
+  zout.setAttribute('aria-label', NL ? 'Uitzoomen' : 'Zoom out');
   zoomBox.append(zin, zout);
   stage.append(zoomBox);
   const ICON = { play: '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>', pause: '<svg viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2 1h3v10H2zM7 1h3v10H7z"/></svg>' };
@@ -489,7 +500,7 @@
       for (const c of parts) { upload(c); mesh.push(c); loaded += c.nt; }
     } catch (err) {
       // Without the model, the picture of the scan stays.
-      noteText.textContent = 'The 3D model could not be loaded. The picture shows the scan.';
+      noteText.textContent = NL ? 'Het 3D-model kon niet worden geladen. De afbeelding toont de scan.' : 'The 3D model could not be loaded. The picture shows the scan.';
       note.classList.add('failed');
       return;
     }
@@ -553,8 +564,9 @@
   function setAuto(on) {
     if (on === auto) return;
     auto = on;
-    play.innerHTML = `${auto ? ICON.pause : ICON.play}<span>${auto ? 'Pause' : 'Play'}</span>`;
-    play.setAttribute('aria-label', auto ? 'Pause the tour of the laboratory' : 'Play the tour of the laboratory');
+    const words = NL ? ['Pauze', 'Afspelen', 'De tour pauzeren', 'De tour door het laboratorium afspelen'] : ['Pause', 'Play', 'Pause the tour of the laboratory', 'Play the tour of the laboratory'];
+    play.innerHTML = `${auto ? ICON.pause : ICON.play}<span>${auto ? words[0] : words[1]}</span>`;
+    play.setAttribute('aria-label', auto ? words[2] : words[3]);
     if (auto) {
       // go on from the view that is shown
       stop = Math.max(0, views.findIndex((v) => v.key === current));

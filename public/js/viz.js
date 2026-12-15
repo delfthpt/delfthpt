@@ -6,7 +6,11 @@
    controls glide to the values of a scene and rest there, so that the sentence can be read. While they glide,
    the numbers in the picture and next to the sliders change in coarse steps, a few times a second at most.
    Pause stops the picture exactly as it is, and Play lets it go on from there. Using a control ends the tour and
-   hands the picture over: it then keeps moving with the visitor's values. Pause and then Play give it back to the tour. */
+   hands the picture over: it then keeps moving with the visitor's values. Pause and then Play give it back to the tour.
+
+   On the Dutch page (/nl/equipment) all words are Dutch: T('English', 'Nederlands') gives the words for the page.
+   Numbers are written the Dutch way there (3,5 GPa). English words in a Dutch label are written between asterisks
+   and drawn in italics. */
 (() => {
   'use strict';
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +18,10 @@
   const FONT = 'system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif';
   const INK = '#e8ecf3', MUTED = '#9aa6ba', LINE = '#2f3b55', ACCENT = '#ff8a3d', BLUE = '#5fc8ff', VIOLET = '#c9b8ff';
   const TAU = Math.PI * 2;
+  const NL = document.documentElement.lang === 'nl';
+  const T = (en, nl) => (NL ? nl : en);
+  const LOC = T('en-US', 'nl-NL');
+  const fixed = (v, d) => (NL ? v.toFixed(d).replace('.', ',') : v.toFixed(d)); // 3.50, or 3,50 in Dutch
 
   const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   const lerp = (a, b, u) => a + (b - a) * u;
@@ -34,30 +42,63 @@
     const f = x / p;
     return (f < 1.5 ? 1 : f < 3.5 ? 2 : f < 7.5 ? 5 : 10) * p;
   }
-  const num = (v, sig = 2) => Number(v.toPrecision(sig)).toLocaleString('en-US', { maximumFractionDigits: 6 });
+  const num = (v, sig = 2) => Number(v.toPrecision(sig)).toLocaleString(LOC, { maximumFractionDigits: 6 });
   const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
   const sup = (n) => String(n).split('').map((c) => SUP[c] || c).join('');
   const minus = (v) => String(v).replace('-', '−'); // typographic minus sign
   // A length of time in everyday words, from seconds to years.
   function fmtTime(s) {
-    const units = [[1, 'second', 120], [60, 'minute', 120], [3600, 'hour', 48], [86400, 'day', 60], [2629800, 'month', 24], [31557600, 'year', Infinity]];
-    for (const [size, name, upTo] of units) {
+    const units = NL
+      ? [[1, 'seconde', 'seconden', 120], [60, 'minuut', 'minuten', 120], [3600, 'uur', 'uur', 48], [86400, 'dag', 'dagen', 60], [2629800, 'maand', 'maanden', 24], [31557600, 'jaar', 'jaar', Infinity]]
+      : [[1, 'second', 'seconds', 120], [60, 'minute', 'minutes', 120], [3600, 'hour', 'hours', 48], [86400, 'day', 'days', 60], [2629800, 'month', 'months', 24], [31557600, 'year', 'years', Infinity]];
+    for (const [size, one, many, upTo] of units) {
       const v = s / size;
-      if (v < upTo) { const r = Number(v.toPrecision(2)); return `${r.toLocaleString('en-US')} ${name}${r === 1 ? '' : 's'}`; }
+      if (v < upTo) { const r = Number(v.toPrecision(2)); return `${r.toLocaleString(LOC)} ${r === 1 ? one : many}`; }
     }
     return '';
   }
 
+  // Pieces of a text with English words between asterisks: [text, italic].
+  const pieces = (str) => String(str).split('*').map((t, k) => [t, k % 2 === 1]).filter((x) => x[0]);
   function label(ctx, str, x, y, o = {}) {
-    ctx.font = `${o.weight || 400} ${o.size || 12}px ${FONT}`;
+    const font = (italic) => `${italic ? 'italic ' : ''}${o.weight || 400} ${o.size || 12}px ${FONT}`;
     ctx.fillStyle = o.color || INK;
-    ctx.textAlign = o.align || 'left';
     ctx.textBaseline = o.base || 'alphabetic';
-    ctx.fillText(str, x, y);
+    if (!String(str).includes('*')) {
+      ctx.font = font(false);
+      ctx.textAlign = o.align || 'left';
+      ctx.fillText(str, x, y);
+      return;
+    }
+    const list = pieces(str).map(([t, it]) => { ctx.font = font(it); return [t, it, ctx.measureText(t).width]; });
+    const all = list.reduce((sum, p) => sum + p[2], 0);
+    let xx = o.align === 'right' ? x - all : o.align === 'center' ? x - all / 2 : x;
+    ctx.textAlign = 'left';
+    for (const [t, it, wd] of list) { ctx.font = font(it); ctx.fillText(t, xx, y); xx += wd; }
   }
   function measure(ctx, str, size, weight = 400) {
-    ctx.font = `${weight} ${size}px ${FONT}`;
-    return ctx.measureText(str).width;
+    let w = 0;
+    for (const [t, it] of pieces(str)) { ctx.font = `${it ? 'italic ' : ''}${weight} ${size}px ${FONT}`; w += ctx.measureText(t).width; }
+    return w;
+  }
+  // A text cut into lines no wider than maxW: first at its line breaks (\n), but only when it does not fit on one
+  // line, then between words. A word wider than maxW keeps a line of its own. Italic words stay italic.
+  function lines(ctx, str, maxW, o = {}) {
+    const size = o.size || 12, one = str.replace(/\n/g, ' ');
+    if (measure(ctx, one, size, o.weight) <= maxW) return [one];
+    const out = [];
+    for (const part of str.split('\n')) {
+      let line = '';
+      for (const wd of part.split(' ')) {
+        const test = line ? `${line} ${wd}` : wd;
+        if (line && measure(ctx, test, size, o.weight) > maxW) { out.push(line); line = wd; } else line = test;
+      }
+      if (line) out.push(line);
+    }
+    for (let k = 0; k < out.length - 1; k++) { // an italic stretch that runs on to the next line
+      if ((out[k].split('*').length - 1) % 2) { out[k] += '*'; out[k + 1] = `*${out[k + 1]}`; }
+    }
+    return out;
   }
   function wrap(ctx, str, x, y, maxW, lh, o = {}) {
     ctx.font = `${o.weight || 400} ${o.size || 12}px ${FONT}`;
@@ -241,39 +282,61 @@
     const CRUST = '#8d8474', MANTLE = '#6f8f4a', CORE = '#e0a13a';
     // p: pressure in GPa as a function of depth in km (table or function). layers: [name, bottom depth in km, colour].
     // notes: [down to this depth in km, sentence], shown under the picture for the depth that is reached.
+    // The names of the layers. In a sentence a layer gets its article: "in the crust", "in de korst", "in het hogedrukijs".
+    const LAYER = {
+      crust: T('Crust', 'Korst'), mantle: T('Mantle', 'Mantel'), core: T('Core', 'Kern'),
+      upper: T('Upper mantle', 'Bovenmantel'), transition: T('Transition zone', 'Overgangszone'), lower: T('Lower mantle', 'Ondermantel'),
+      outer: T('Outer core', 'Buitenkern'), inner: T('Inner core', 'Binnenkern'),
+      ice: T('Ice shell', 'IJsschil'), ocean: T('Ocean', 'Oceaan'), hpice: T('High-pressure ice', 'Hogedrukijs'),
+      rock: T('Rocky interior', 'Rotsachtig inwendige'), metal: T('Metal-rich interior', 'Metaalrijk inwendige'),
+    };
+    const IN = { 'Hogedrukijs': 'het hogedrukijs', 'Rotsachtig inwendige': 'het rotsachtige inwendige', 'Metaalrijk inwendige': 'het metaalrijke inwendige' };
+    const inLayer = (name) => (NL ? IN[name] || `de ${name.toLowerCase()}` : `the ${name.toLowerCase()}`);
     const B = {
-      earth: { name: 'Earth', the: true, R: 6371, g: 9.81, c: ['#9cc9ff', '#2f6fb5', '#0d2a55'], feat: 'earth', seed: 5, glow: 'rgba(120,180,255,.35)',
+      earth: { name: T('Earth', 'Aarde'), the: true, R: 6371, g: 9.81, c: ['#9cc9ff', '#2f6fb5', '#0d2a55'], feat: 'earth', seed: 5, glow: 'rgba(120,180,255,.35)',
         p: [[0, 0], [35, 1.0], [80, 2.45], [115, 3.6], [150, 4.8], [220, 7.1]],
-        layers: [['Crust', 35, CRUST], ['Upper mantle', 410, MANTLE], ['Transition zone', 660, '#4f7a52'], ['Lower mantle', 2891, '#b5653a'], ['Outer core', 5150, CORE], ['Inner core', 6371, '#f6dc8c']],
-        notes: [[10, 'Many magma chambers under volcanoes lie at depths like this.'], [35, 'Rising magmas often stall and partly crystallise at these depths.'], [Infinity, 'Most basaltic magmas on Earth form in this depth range.']] },
+        layers: [[LAYER.crust, 35, CRUST], [LAYER.upper, 410, MANTLE], [LAYER.transition, 660, '#4f7a52'], [LAYER.lower, 2891, '#b5653a'], [LAYER.outer, 5150, CORE], [LAYER.inner, 6371, '#f6dc8c']],
+        notes: [[10, T('Many magma chambers under volcanoes lie at depths like this.', 'Veel magmakamers onder vulkanen liggen op zulke diepten.')],
+          [35, T('Rising magmas often stall and partly crystallise at these depths.', 'Opstijgend magma blijft op deze diepten vaak steken en kristalliseert gedeeltelijk.')],
+          [Infinity, T('Most basaltic magmas on Earth form in this depth range.', 'De meeste basaltische magma’s op Aarde ontstaan in dit dieptebereik.')]] },
       venus: { name: 'Venus', R: 6052, g: 8.87, c: ['#fbe9bd', '#d9a85c', '#6b3d16'], feat: 'bands', seed: 9, glow: 'rgba(255,200,120,.4)',
         p: [[0, 0], [30, 0.77], [150, 4.29]],
-        layers: [['Crust', 30, CRUST], ['Mantle', 2850, MANTLE], ['Core', 6052, CORE]],
-        notes: [[30, 'The crust of Venus is thought to be basaltic, like the lava plains that cover most of the planet.'], [Infinity, 'Gravity on Venus is close to that of the Earth, so pressure builds up with depth almost as quickly.']] },
+        layers: [[LAYER.crust, 30, CRUST], [LAYER.mantle, 2850, MANTLE], [LAYER.core, 6052, CORE]],
+        notes: [[30, T('The crust of Venus is thought to be basaltic, like the lava plains that cover most of the planet.', 'Men denkt dat de korst van Venus basaltisch is, net als de lavavlakten die het grootste deel van de planeet bedekken.')],
+          [Infinity, T('Gravity on Venus is close to that of the Earth, so pressure builds up with depth almost as quickly.', 'De zwaartekracht op Venus is bijna even groot als op Aarde, dus de druk neemt met de diepte bijna even snel toe.')]] },
       mars: { name: 'Mars', R: 3390, g: 3.72, c: ['#f0b08a', '#c0562c', '#4a1a0c'], feat: 'mars', seed: 3, glow: 'rgba(255,150,110,.2)',
         p: [[0, 0], [50, 0.54], [400, 4.97]],
-        layers: [['Crust', 50, CRUST], ['Mantle', 1600, MANTLE], ['Core', 3390, CORE]],
-        notes: [[50, 'Mars has little more than a third of the gravity of the Earth, so the same pressure lies much deeper.'], [Infinity, 'The basalts of Mars are thought to come from melting in this part of the mantle.']] },
-      moon: { name: 'Moon', the: true, R: 1737, g: 1.62, c: ['#e6e6e6', '#9a9a9e', '#3a3a40'], feat: 'craters', seed: 12,
+        layers: [[LAYER.crust, 50, CRUST], [LAYER.mantle, 1600, MANTLE], [LAYER.core, 3390, CORE]],
+        notes: [[50, T('Mars has little more than a third of the gravity of the Earth, so the same pressure lies much deeper.', 'Mars heeft iets meer dan een derde van de zwaartekracht van de Aarde, dus dezelfde druk ligt veel dieper.')],
+          [Infinity, T('The basalts of Mars are thought to come from melting in this part of the mantle.', 'Men denkt dat de basalten van Mars ontstaan door smelten in dit deel van de mantel.')]] },
+      moon: { name: T('Moon', 'Maan'), the: true, R: 1737, g: 1.62, c: ['#e6e6e6', '#9a9a9e', '#3a3a40'], feat: 'craters', seed: 12,
         p: (d) => 4.71 * (1 - Math.pow((1737 - d) / 1737, 2)),
-        layers: [['Crust', 40, CRUST], ['Mantle', 1400, MANTLE], ['Core', 1737, CORE]],
-        notes: [[40, 'The pale crust of the Moon is thought to have floated to the top of an ocean of magma soon after the Moon formed.'], [550, 'The dark mare basalts of the Moon come from melting in this part of the mantle.'], [Infinity, 'At full pressure the press reaches about halfway to the centre of the Moon.']] },
-      mercury: { name: 'Mercury', R: 2440, g: 3.70, c: ['#d8cfc4', '#8f857b', '#35302c'], feat: 'craters', seed: 21,
+        layers: [[LAYER.crust, 40, CRUST], [LAYER.mantle, 1400, MANTLE], [LAYER.core, 1737, CORE]],
+        notes: [[40, T('The pale crust of the Moon is thought to have floated to the top of an ocean of magma soon after the Moon formed.', 'Men denkt dat de lichte korst van de Maan kort na het ontstaan van de Maan is komen bovendrijven op een oceaan van magma.')],
+          [550, T('The dark mare basalts of the Moon come from melting in this part of the mantle.', 'De donkere mare-basalten van de Maan ontstaan door smelten in dit deel van de mantel.')],
+          [Infinity, T('At full pressure the press reaches about halfway to the centre of the Moon.', 'Bij volle druk reikt de pers tot ongeveer halverwege het middelpunt van de Maan.')]] },
+      mercury: { name: T('Mercury', 'Mercurius'), R: 2440, g: 3.70, c: ['#d8cfc4', '#8f857b', '#35302c'], feat: 'craters', seed: 21,
         p: [[0, 0], [35, 0.36], [420, 5.06]],
-        layers: [['Crust', 35, CRUST], ['Mantle', 420, MANTLE], ['Core', 2440, CORE]],
-        notes: [[35, 'The lavas at the surface of Mercury are rich in magnesium and sulfur and poor in iron.'], [Infinity, 'The rocky mantle of Mercury is only about 400 km thick, above a very large metallic core.']] },
+        layers: [[LAYER.crust, 35, CRUST], [LAYER.mantle, 420, MANTLE], [LAYER.core, 2440, CORE]],
+        notes: [[35, T('The lavas at the surface of Mercury are rich in magnesium and sulfur and poor in iron.', 'De lava’s aan het oppervlak van Mercurius zijn rijk aan magnesium en zwavel en arm aan ijzer.')],
+          [Infinity, T('The rocky mantle of Mercury is only about 400 km thick, above a very large metallic core.', 'De rotsachtige mantel van Mercurius is maar ongeveer 400 km dik en ligt boven een zeer grote metalen kern.')]] },
       titan: { name: 'Titan', R: 2575, g: 1.35, c: ['#ffd98a', '#d99632', '#5e370c'], feat: 'bands', seed: 4, glow: 'rgba(255,170,70,.4)',
         p: (d) => (d <= 500 ? interp([[0, 0], [100, 0.126], [350, 0.51], [500, 0.77]], d) : 0.77 + 9.089e-7 * (2075 * 2075 - Math.pow(2575 - d, 2))),
-        layers: [['Ice shell', 100, '#cfe8f5'], ['Ocean', 350, '#3f8fd0'], ['High-pressure ice', 500, '#8fb8d6'], ['Rocky interior', 2575, '#8a6a4a']],
-        notes: [[100, 'The outer shell of Titan is water ice, as hard as rock in the cold at its surface.'], [350, 'Models of Titan place an ocean of liquid water under the ice shell.'], [500, 'Under this pressure, water freezes into dense forms of ice that sink instead of float.'], [Infinity, 'Below the ice shell and the internal ocean, the press reaches conditions deep inside the rocky interior of Titan.']] },
+        layers: [[LAYER.ice, 100, '#cfe8f5'], [LAYER.ocean, 350, '#3f8fd0'], [LAYER.hpice, 500, '#8fb8d6'], [LAYER.rock, 2575, '#8a6a4a']],
+        notes: [[100, T('The outer shell of Titan is water ice, as hard as rock in the cold at its surface.', 'De buitenste schil van Titan is waterijs, zo hard als steen in de kou aan het oppervlak.')],
+          [350, T('Models of Titan place an ocean of liquid water under the ice shell.', 'Modellen van Titan plaatsen een oceaan van vloeibaar water onder de ijsschil.')],
+          [500, T('Under this pressure, water freezes into dense forms of ice that sink instead of float.', 'Onder deze druk bevriest water tot dichte vormen van ijs die zinken in plaats van drijven.')],
+          [Infinity, T('Below the ice shell and the internal ocean, the press reaches conditions deep inside the rocky interior of Titan.', 'Onder de ijsschil en de inwendige oceaan bereikt de pers omstandigheden diep in het rotsachtige inwendige van Titan.')]] },
       vesta: { name: 'Vesta', R: 263, g: 0.25, c: ['#d9d4cc', '#8d8880', '#33302c'], feat: 'craters', seed: 31,
         p: (d) => 0.115 * (1 - Math.pow((263 - d) / 263, 2)),
-        layers: [['Crust', 20, CRUST], ['Mantle', 150, MANTLE], ['Core', 263, CORE]],
-        notes: [[20, 'The crust of Vesta is basaltic. Pieces of it reach the Earth as meteorites.'], [150, 'Vesta melted and separated into crust, mantle and core within a few million years of the birth of the Solar System.'], [Infinity, 'On Earth the same pressure is found only about 4 km below the surface.']] },
+        layers: [[LAYER.crust, 20, CRUST], [LAYER.mantle, 150, MANTLE], [LAYER.core, 263, CORE]],
+        notes: [[20, T('The crust of Vesta is basaltic. Pieces of it reach the Earth as meteorites.', 'De korst van Vesta is basaltisch. Brokstukken ervan bereiken de Aarde als meteorieten.')],
+          [150, T('Vesta melted and separated into crust, mantle and core within a few million years of the birth of the Solar System.', 'Vesta smolt en scheidde zich binnen enkele miljoenen jaren na het ontstaan van het zonnestelsel in korst, mantel en kern.')],
+          [Infinity, T('On Earth the same pressure is found only about 4 km below the surface.', 'Op Aarde heerst dezelfde druk al op ongeveer 4 km onder het oppervlak.')]] },
       psyche: { name: 'Psyche', R: 111, g: 0.14, c: ['#e2e6ea', '#8b939c', '#2c3138'], feat: 'craters', seed: 44,
         p: (d) => 0.026 * (1 - Math.pow((111 - d) / 111, 2)),
-        layers: [['Metal-rich interior', 111, '#9aa3ad']],
-        notes: [[Infinity, 'NASA’s Psyche spacecraft is due to arrive at this metal-rich asteroid in 2029.']] },
+        layers: [[LAYER.metal, 111, '#9aa3ad']],
+        notes: [[Infinity, T('NASA’s Psyche spacecraft is due to arrive at this metal-rich asteroid in 2029.', 'De Psyche-ruimtesonde van NASA komt naar verwachting in 2029 aan bij deze metaalrijke asteroïde.')]] },
     };
     const order = ['earth', 'venus', 'mars', 'moon', 'mercury', 'titan', 'vesta', 'psyche'];
     let key = 'earth', P = PMAX;
@@ -288,23 +351,27 @@
     }
     const layerAt = (b, d) => (b.layers.find((l) => d <= l[1]) || b.layers[b.layers.length - 1])[0];
     const noteAt = (b, d) => (b.notes.find((n) => d <= n[0]) || b.notes[b.notes.length - 1])[1];
-    const full = (b) => (b.the ? `the ${b.name}` : b.name); // "the Earth" and "the Moon" in a sentence
-    const fmtKm = (d) => (d < 20 ? Math.round(d) : d < 500 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString('en-US');
+    const full = (b) => (b.the ? `${T('the', 'de')} ${b.name}` : b.name); // "the Earth" and "the Moon" in a sentence
+    const fmtKm = (d) => (d < 20 ? Math.round(d) : d < 500 ? Math.round(d / 5) * 5 : Math.round(d / 10) * 10).toLocaleString(LOC);
     // The slider ends at the maximum of the press, or at the pressure in the centre of a body that is smaller than that.
     function lims(b) {
       const hi = Math.min(PMAX, pAt(b, b.R));
       return hi < 1 ? { min: 0.001, max: +hi.toFixed(3), step: 0.001, dec: 3, coarse: niceStep(hi / 12) } : { min: 0.02, max: hi, step: 0.02, dec: 2, coarse: 0.25 };
     }
     function sentence(b, p) {
-      const d = dAt(b, p), at = `${p.toFixed(lims(b).dec)} GPa`;
+      const d = dAt(b, p), at = `${fixed(p, lims(b).dec)} GPa`;
+      if (NL) {
+        if (d >= b.R) return `${at} is de druk in het middelpunt van ${full(b)}. De pers haalt ongeveer ${num(PMAX / pAt(b, b.R))} keer zoveel, dus het hele hemellichaam is binnen bereik. ${noteAt(b, d)}`;
+        return `${at} is de druk op ongeveer ${fmtKm(d)} km onder het oppervlak van ${full(b)}, in ${inLayer(layerAt(b, d))}. ${noteAt(b, d)}`;
+      }
       if (d >= b.R) return `${at} is the pressure at the very centre of ${full(b)}. The press reaches about ${num(PMAX / pAt(b, b.R))} times as much, so the whole body is within reach. ${noteAt(b, d)}`;
-      return `${at} is the pressure about ${fmtKm(d)} km below the surface of ${full(b)}, in the ${layerAt(b, d).toLowerCase()}. ${noteAt(b, d)}`;
+      return `${at} is the pressure about ${fmtKm(d)} km below the surface of ${full(b)}, in ${inLayer(layerAt(b, d))}. ${noteAt(b, d)}`;
     }
     const caption = () => api.setCap(sentence(B[key], P));
     function pick(k) {
       const L = lims(B[k]);
       key = k; bset.set(k);
-      sset.limits(L.min, L.max, L.step, (v) => `${v.toFixed(L.dec)} GPa`);
+      sset.limits(L.min, L.max, L.step, (v) => `${fixed(v, L.dec)} GPa`);
     }
 
     const bset = segmented(bar, order.map((k) => [k, B[k].name]), key, (k) => {
@@ -312,8 +379,8 @@
       pick(k);
       P = sset.settle(full ? L.max : clamp(P, L.min, L.max));
       caption(); api.kick();
-    }, 'Planetary body');
-    const sset = slider(bar, { label: 'Pressure', min: 0.02, max: PMAX, step: 0.02, value: P, chars: 9, fmt: (v) => `${v.toFixed(2)} GPa` }, (v) => { P = v; caption(); api.kick(); });
+    }, T('Planetary body', 'Hemellichaam'));
+    const sset = slider(bar, { label: T('Pressure', 'Druk'), min: 0.02, max: PMAX, step: 0.02, value: P, chars: 9, fmt: (v) => `${fixed(v, 2)} GPa` }, (v) => { P = v; caption(); api.kick(); });
     caption();
 
     // The tour: each body in turn, from the surface down to as far as the press reaches.
@@ -344,7 +411,9 @@
 
         // title
         label(ctx, b.name, 16, compact ? 24 : 30, { size: compact ? 16 : 20, weight: 700 });
-        label(ctx, `Radius ${b.R.toLocaleString('en-US')} km · surface gravity ${b.g} m/s²`, 16, compact ? 40 : 50, { size: compact ? 10.5 : 12.5, color: MUTED });
+        const sub = NL ? `Straal ${b.R.toLocaleString(LOC)} km · zwaartekracht${compact ? '' : ' aan het oppervlak'} ${fixed(b.g, 2)} m/s²`
+          : `Radius ${b.R.toLocaleString(LOC)} km · surface gravity ${b.g} m/s²`;
+        label(ctx, sub, 16, compact ? 40 : 50, { size: compact ? 10.5 : 12.5, color: MUTED });
         const y0 = compact ? 72 : 90, y1 = h - (compact ? 24 : 30), fs = compact ? 9.5 : 11.5;
 
         // the body, with a wedge cut out that shows its layers
@@ -375,8 +444,8 @@
         if (reach < b.R) { ctx.fillStyle = 'rgba(6,8,13,.55)'; ctx.fillRect(sx, SY(reach), sw, y1 - SY(reach)); }
         ctx.restore();
         ctx.strokeStyle = LINE; ctx.lineWidth = 1; box(ctx, sx, y0, sw, y1 - y0, 5); ctx.stroke();
-        label(ctx, 'Whole body', sx + sw / 2, y0 - 12, { size: fs, color: MUTED, align: 'center' });
-        label(ctx, 'centre', sx + sw / 2, y1 + 14, { size: fs, color: MUTED, align: 'center' });
+        label(ctx, T('Whole body', compact ? 'Geheel' : 'Hele hemellichaam'), sx + sw / 2, y0 - 12, { size: fs, color: MUTED, align: 'center' });
+        label(ctx, T('centre', 'middelpunt'), sx + sw / 2, y1 + 14, { size: fs, color: MUTED, align: 'center' });
         if (!compact) { // layer names beside the column, where there is room next to the planet
           prev = 0;
           for (const [name, bot] of b.layers) {
@@ -413,15 +482,15 @@
         ctx.fillStyle = 'rgba(255,255,255,.14)'; ctx.fillRect(colX, y0, colW, Y(d) - y0);
         ctx.restore();
         ctx.strokeStyle = LINE; ctx.lineWidth = 1; box(ctx, colX, y0, colW, y1 - y0, 8); ctx.stroke();
-        label(ctx, compact ? 'Within reach' : 'Within reach of the press', colX, y0 - 12, { size: fs, color: MUTED });
+        label(ctx, compact ? T('Within reach', 'Binnen bereik') : T('Within reach of the press', 'Binnen bereik van de pers'), colX, y0 - 12, { size: fs, color: MUTED });
 
         const step = niceStep(Dmax / 5);
         for (let dd = 0; dd <= Dmax + 1e-6; dd += step) {
           const yy = Y(dd);
           ctx.strokeStyle = MUTED; ctx.beginPath(); ctx.moveTo(colX - 5, yy); ctx.lineTo(colX, yy); ctx.stroke();
-          label(ctx, dd === 0 ? '0 km' : dd.toLocaleString('en-US'), colX - 8, yy, { size: compact ? 9.5 : 11, color: MUTED, align: 'right', base: 'middle' });
+          label(ctx, dd === 0 ? '0 km' : dd.toLocaleString(LOC), colX - 8, yy, { size: compact ? 9.5 : 11, color: MUTED, align: 'right', base: 'middle' });
         }
-        if (Dmax >= b.R) label(ctx, 'centre', colX + colW / 2, y1 + 14, { size: fs, color: MUTED, align: 'center' });
+        if (Dmax >= b.R) label(ctx, T('centre', 'middelpunt'), colX + colW / 2, y1 + 14, { size: fs, color: MUTED, align: 'center' });
 
         // marker on both columns
         const ym = Y(d), ys = SY(d);
@@ -430,16 +499,23 @@
         ctx.moveTo(colX - 6, ym); ctx.lineTo(colX + colW + 6, ym); ctx.stroke(); ctx.shadowBlur = 0;
         ctx.fillStyle = '#fff3d6'; ctx.beginPath(); ctx.arc(colX + colW / 2, ym, 5 + (api.still ? 0 : 1.5 * Math.sin(t * 3)), 0, TAU); ctx.fill();
 
-        // what the marker stands for
-        const lx = colX + colW + (compact ? 10 : 14), gap = compact ? 15 : 21;
-        const centre = ds >= b.R, share = (ds / b.R) * 100, pct = share < 9.95 ? share.toFixed(1) : String(Math.round(share));
-        const ly = clamp(ym + (compact ? 5 : 7), y0 + (compact ? 12 : 16), y1 - gap * (compact ? 4 : 3) - 2);
-        label(ctx, `${Ps.toFixed(L.dec)} GPa`, lx, ly, { size: compact ? 14 : 20, weight: 700, color: ACCENT });
-        label(ctx, centre ? 'centre of the body' : `≈ ${fmtKm(ds)} km deep`, lx, ly + gap, { size: compact ? 11.5 : 15 });
-        label(ctx, layerAt(b, ds), lx, ly + gap * 2, { size: compact ? 10 : 13, color: MUTED });
-        if (centre) label(ctx, compact ? 'all within reach' : 'the whole body is within reach', lx, ly + gap * 3, { size: compact ? 10 : 13, color: MUTED });
-        else if (compact) { label(ctx, `${pct}% of the way`, lx, ly + gap * 3, { size: 10, color: MUTED }); label(ctx, 'to the centre', lx, ly + gap * 4 - 2, { size: 10, color: MUTED }); }
-        else label(ctx, `${pct}% of the way to the centre`, lx, ly + gap * 3, { size: 13, color: MUTED });
+        // what the marker stands for: four lines beside the column. A line that is too long for the room on the right
+        // is wrapped, and the whole block moves up so that it stays inside the picture.
+        const lx = colX + colW + (compact ? 10 : 14), gap = compact ? 15 : 21, room = w - lx - 6;
+        const centre = ds >= b.R, share = (ds / b.R) * 100, pct = share < 9.95 ? fixed(share, 1) : String(Math.round(share));
+        const rows = [
+          [`${fixed(Ps, L.dec)} GPa`, { size: compact ? 14 : 20, weight: 700, color: ACCENT }],
+          [centre ? (compact ? T('centre', 'middelpunt') : T('centre of the body', 'middelpunt van het hemellichaam')) : `≈ ${fmtKm(ds)} km ${T('deep', 'diep')}`, { size: compact ? 11.5 : 15 }],
+          [layerAt(b, ds), { size: compact ? 10 : 13, color: MUTED }],
+          [centre ? (compact ? T('all within reach', 'alles binnen bereik') : T('the whole body is within reach', 'het hele hemellichaam is binnen bereik'))
+            : `${pct}% ${T('of the way\nto the centre', 'van de weg\nnaar het middelpunt')}`, { size: compact ? 10 : 13, color: MUTED }],
+        ].map(([str, o]) => [lines(ctx, str, room, o), o]);
+        const more = rows.reduce((sum, [ls, o]) => sum + (ls.length - 1) * o.size * 1.3, 0); // height of the wrapped lines
+        let ly = clamp(ym + (compact ? 5 : 7), y0 + (compact ? 12 : 16), y1 - gap * 3 - more - 2);
+        rows.forEach(([ls, o], k) => {
+          if (k) ly += gap;
+          ls.forEach((str, i) => { if (i) ly += o.size * 1.3; label(ctx, str, lx, ly, o); });
+        });
       },
     };
   };
@@ -448,14 +524,21 @@
   VIZ.rheometer = (bar, api) => {
     const G = {
       venus: { name: 'Venus', g: 8.87, sky: ['#2c1e0e', '#b07f35'], ground: ['#6a4526', '#24150a'] },
-      earth: { name: 'Earth', g: 9.81, sky: ['#0a1730', '#44688f'], ground: ['#3c3b3a', '#141414'] },
+      earth: { name: T('Earth', 'Aarde'), g: 9.81, sky: ['#0a1730', '#44688f'], ground: ['#3c3b3a', '#141414'] },
       mars: { name: 'Mars', g: 3.72, sky: ['#2e1c14', '#b78a66'], ground: ['#7d3f23', '#32160b'] },
-      moon: { name: 'Moon', on: 'the Moon', g: 1.62, sky: ['#02030a', '#070a12'], ground: ['#77777b', '#26262a'], stars: true },
+      moon: { name: T('Moon', 'Maan'), on: T('the Moon', 'de Maan'), g: 1.62, sky: ['#02030a', '#070a12'], ground: ['#77777b', '#26262a'], stars: true },
       io: { name: 'Io', g: 1.80, sky: ['#02030a', '#0b0a12'], ground: ['#b89c3c', '#3f3210'], stars: true },
       psyche: { name: 'Psyche', g: 0.14, sky: ['#02030a', '#070a12'], ground: ['#858a92', '#272a31'], stars: true },
     };
     const order = ['venus', 'earth', 'mars', 'moon', 'io', 'psyche'];
-    const cats = [
+    const cats = NL ? [
+      [-3, -2, 'Gesmolten metaal en sulfide', 'ongeveer zo dun als water. Van belang voor planeetkernen en voor ijzervulkanisme op metaalrijke asteroïden.'],
+      [-2, 0, 'Zout-, sulfaat- en carbonatietsmelten', 'zo vloeibaar als water of lichte olie. Zulke dunne lava’s behoren tot de kandidaten voor de lange kanalen op Venus.'],
+      [0, 1, 'Zeer hete, magnesiumrijke lava', 'vloeibaar als siroop.'],
+      [1, 3, 'Basaltische lava', 'de meest voorkomende lava op de rotsplaneten, ergens tussen honing en pindakaas in.'],
+      [3, 5, 'Andesitische lava', 'stroef en traag, als dikke pasta.'],
+      [5, 10.01, 'Silicarijke lava', 'zo stroef dat ze zich ophoopt tot dikke koepels in plaats van ver te stromen.'],
+    ] : [
       [-3, -2, 'Molten metal and sulfide', 'about as thin as water. Relevant to planetary cores and to iron volcanism on metal-rich asteroids.'],
       [-2, 0, 'Salt, sulfate and carbonatite melts', 'as runny as water or light oil. Lavas this fluid are among the candidates for the long channels on Venus.'],
       [0, 1, 'Very hot, magnesium-rich lava', 'runny like syrup.'],
@@ -463,7 +546,8 @@
       [3, 5, 'Andesitic lava', 'stiff and slow, like thick paste.'],
       [5, 10.01, 'Silica-rich lava', 'so stiff that it piles up into thick domes rather than flowing far.'],
     ];
-    const everyday = [[-3, 'water'], [-1.1, 'olive oil'], [1, 'honey'], [2.4, 'peanut butter'], [8.3, 'pitch']];
+    // Everyday liquids on the scale. `wide`: only named when the picture is wide enough.
+    const everyday = [[-3, 'water'], [-1.1, T('olive oil', 'olijfolie'), 'wide'], [1, T('honey', 'honing')], [2.4, T('peanut butter', 'pindakaas'), 'wide'], [8.3, T('pitch', 'pek')]];
     const presets = [['venus', 1.5], ['venus', -1], ['moon', 2], ['mars', 3.5], ['io', 0.5], ['psyche', -2.5], ['earth', 6.5]];
     const DIST = 100; // metres of slope that the picture shows
     const PAUSE = 1.6; // seconds that a flow rests at the end of the slope before it starts again
@@ -486,17 +570,20 @@
     const screen = (v) => clamp(1.5 * Math.pow(5 / v, 0.3), 1.5, 80);
     function sentence(k, l) {
       const c = calc(k, l), cat = cats.find((x) => l >= x[0] && l < x[1]) || cats[cats.length - 1], time = fmtTime(DIST / c.v);
-      const flow = c.turbulent
-        ? `On ${G[k].on || G[k].name}, a sheet of it 1 m thick would rush down a 1° slope in turbulent flow and cover ${DIST} m in about ${time}.`
-        : `On ${G[k].on || G[k].name}, a sheet of it 1 m thick on a 1° slope would need about ${time} to cover ${DIST} m.`;
+      const on = G[k].on || G[k].name;
+      const flow = NL
+        ? (c.turbulent ? `Op ${on} zou een laag van 1 m dik turbulent langs een helling van 1° omlaag razen en ${DIST} m afleggen in ongeveer ${time}.`
+          : `Op ${on} zou een laag van 1 m dik op een helling van 1° ongeveer ${time} nodig hebben om ${DIST} m af te leggen.`)
+        : (c.turbulent ? `On ${on}, a sheet of it 1 m thick would rush down a 1° slope in turbulent flow and cover ${DIST} m in about ${time}.`
+          : `On ${on}, a sheet of it 1 m thick on a 1° slope would need about ${time} to cover ${DIST} m.`);
       return `${cat[2]}: ${cat[3]} ${flow}`;
     }
     const caption = () => api.setCap(sentence(key, L));
     function again() { front = 0; hold = 0; }
     function restart() { again(); caption(); api.kick(); }
 
-    const bset = segmented(bar, order.map((k) => [k, G[k].name]), key, (k) => { key = k; restart(); }, 'Planetary body');
-    const sset = slider(bar, { label: 'Viscosity', min: -3, max: 10, step: 0.5, value: L, chars: 12, fmt: fmtEta }, (v) => { L = v; restart(); });
+    const bset = segmented(bar, order.map((k) => [k, G[k].name]), key, (k) => { key = k; restart(); }, T('Planetary body', 'Hemellichaam'));
+    const sset = slider(bar, { label: T('Viscosity', 'Viscositeit'), min: -3, max: 10, step: 0.5, value: L, chars: 12, fmt: fmtEta }, (v) => { L = v; restart(); });
     caption();
 
     // The tour: a few telling pairs of world and melt.
@@ -612,14 +699,23 @@
         label(ctx, `${DIST} m`, 0, compact ? 13 : 16, { size: compact ? 10 : 12, color: 'rgba(255,255,255,.9)', align: 'center' });
         ctx.restore();
 
-        // title
+        // the inset at the top right (drawn further down); the texts on the left keep clear of it
+        const bw = compact ? 148 : 198, bh = compact ? 96 : 132, bx = w - bw - (compact ? 8 : 12), by = compact ? 8 : 12, fi = compact ? 9 : 11;
+        const clear = bx - 8;
+
+        // title, and the gravity under it, on two lines if it does not fit beside the inset
         label(ctx, S.name, 16, compact ? 24 : 30, { size: compact ? 16 : 20, weight: 700 });
-        label(ctx, `Surface gravity ${S.g} m/s²`, 16, compact ? 40 : 50, { size: compact ? 10.5 : 12.5, color: 'rgba(232,236,243,.75)' });
+        const subO = { size: compact ? 10.5 : 12.5, color: 'rgba(232,236,243,.75)' };
+        const subL = lines(ctx, NL ? `Zwaartekracht${compact ? '' : ' aan het oppervlak'} ${fixed(S.g, 2)}\u00a0m/s²` : `Surface gravity ${S.g}\u00a0m/s²`, clear - 16, subO);
+        subL.forEach((str, i) => label(ctx, str, 16, (compact ? 40 : 50) + i * subO.size * 1.3, subO));
 
         // clock: the hand goes round once while the flow covers the distance
-        const need = `about ${fmtTime(DIST / calc(key, Ls).v)}`, head = `Time to cover ${DIST} m`;
-        const kx = compact ? 12 : 16, ky = compact ? 50 : 64, kh = compact ? 38 : 48, kr = compact ? 11 : 14, f1 = compact ? 9.5 : 11.5, f2 = compact ? 12.5 : 16;
+        const need = `${T('about', 'ongeveer')} ${fmtTime(DIST / calc(key, Ls).v)}`, head = T(`Time to cover ${DIST} m`, `Tijd om ${DIST} m af te leggen`);
+        const kx = compact ? 12 : 16, kh = compact ? 38 : 48, kr = compact ? 11 : 14, f1 = compact ? 9.5 : 11.5, f2 = compact ? 12.5 : 16;
         const kw = kh + 4 + Math.max(measure(ctx, head, f1), measure(ctx, need, f2, 700)) + 12;
+        // On a narrow picture the clock goes down, just above the scale, if its longest time could run into the inset.
+        const longest = kh + 4 + Math.max(measure(ctx, head, f1), measure(ctx, `${T('about', 'ongeveer')} 888 ${T('seconds', 'seconden')}`, f2, 700)) + 12;
+        const ky = compact && (kx + longest > clear || subL.length > 1) ? h - 20 - 34 - kh - 8 : compact ? 50 : 64;
         ctx.fillStyle = 'rgba(7,10,16,.8)'; box(ctx, kx, ky, kw, kh, 10); ctx.fill();
         ctx.strokeStyle = LINE; ctx.lineWidth = 1; box(ctx, kx, ky, kw, kh, 10); ctx.stroke();
         const dx = kx + kh / 2, dy = ky + kh / 2 + 1, ang = -Math.PI / 2 + reach * TAU;
@@ -632,10 +728,9 @@
         label(ctx, need, kx + kh + 2, ky + kh * 0.8, { size: f2, weight: 700 });
 
         // inset: in the rheometer the spindle turns at one speed, and the melt resists more or less
-        const bw = compact ? 148 : 198, bh = compact ? 96 : 132, bx = w - bw - (compact ? 8 : 12), by = compact ? 8 : 12, fi = compact ? 9 : 11;
         ctx.fillStyle = 'rgba(7,10,16,.8)'; box(ctx, bx, by, bw, bh, 10); ctx.fill();
         ctx.strokeStyle = LINE; ctx.lineWidth = 1; box(ctx, bx, by, bw, bh, 10); ctx.stroke();
-        label(ctx, 'In the rheometer', bx + 10, by + (compact ? 14 : 18), { size: compact ? 9.5 : 11.5, weight: 600 });
+        label(ctx, T('In the rheometer', 'In de reometer'), bx + 10, by + (compact ? 14 : 18), { size: compact ? 9.5 : 11.5, weight: 600 });
         const ccx = bx + bw * 0.21, cupW = bw * 0.23, cupTop = by + bh * 0.3, cupBot = by + bh * 0.73;
         ctx.fillStyle = hotB;
         ctx.fillRect(ccx - cupW / 2 + 3, cupTop + 8, cupW - 6, cupBot - cupTop - 11);
@@ -649,7 +744,10 @@
         ctx.fillStyle = 'rgba(40,50,70,.45)';
         for (let x = ccx - bobW / 2 - 8 + off; x < ccx + bobW / 2; x += 8) ctx.fillRect(x, bobTop, 3, bobH);
         ctx.restore();
-        label(ctx, 'fixed speed', ccx, by + bh - (compact ? 8 : 11), { size: fi, color: MUTED, align: 'center' });
+        // the two words under the pictures stay inside the box and apart; if they are too long together, they get smaller
+        const fixedSpeed = T('fixed speed', 'vaste snelheid'), stressed = T('measured stress', 'gemeten spanning');
+        const fw = Math.min(fi, fi * (bw - 18) / (measure(ctx, fixedSpeed, fi) + measure(ctx, stressed, fi)));
+        label(ctx, fixedSpeed, Math.max(ccx, bx + 6 + measure(ctx, fixedSpeed, fw) / 2), by + bh - (compact ? 8 : 11), { size: fw, color: MUTED, align: 'center' });
         // gauge: the stress that the instrument measures, on a scale of powers of ten
         const gx = bx + bw * 0.71, gy = by + bh * 0.71, gr = bw * 0.2;
         const arc = ctx.createLinearGradient(gx - gr, 0, gx + gr, 0);
@@ -664,7 +762,7 @@
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.lineCap = 'round';
         ctx.beginPath(); ctx.moveTo(gx, gy); ctx.lineTo(gx + Math.cos(na) * (gr - 4), gy + Math.sin(na) * (gr - 4)); ctx.stroke(); ctx.lineCap = 'butt';
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(gx, gy, 3, 0, TAU); ctx.fill();
-        label(ctx, 'measured stress', gx, by + bh - (compact ? 8 : 11), { size: fi, color: MUTED, align: 'center' });
+        label(ctx, stressed, Math.min(gx, bx + bw - 6 - measure(ctx, stressed, fw) / 2), by + bh - (compact ? 8 : 11), { size: fw, color: MUTED, align: 'center' });
 
         // viscosity scale with everyday comparisons
         const sy = h - (compact ? 20 : 24), sx0 = w * 0.06, sx1 = w * 0.94, SX = (l) => lerp(sx0, sx1, (l + 3) / 13);
@@ -674,8 +772,8 @@
           ctx.beginPath(); ctx.moveTo(SX(l), sy - 3); ctx.lineTo(SX(l), sy + 3); ctx.stroke();
           label(ctx, l === 0 ? '1' : l === 10 ? `10${sup(l)} Pa·s` : `10${sup(l)}`, l === 10 ? SX(l) + 12 : SX(l), sy + 15, { size: compact ? 9.5 : 11, color: MUTED, align: l === 10 ? 'right' : 'center' });
         }
-        for (const [l, name] of everyday) {
-          if (compact && (name === 'olive oil' || name === 'peanut butter')) continue;
+        for (const [l, name, wide] of everyday) {
+          if (compact && wide) continue;
           ctx.fillStyle = BLUE; ctx.beginPath(); ctx.arc(SX(l), sy, 2.5, 0, TAU); ctx.fill();
           label(ctx, name, SX(l), sy - 13, { size: compact ? 9.5 : 11, color: BLUE, align: l < -2.5 ? 'left' : 'center' });
         }
@@ -690,22 +788,28 @@
   const venusT = (z) => interp(VIRA, z, 1);
   const VIRA_LOG = VIRA.map((r) => [r[0], Math.log10(r[2])]);
   const venusP = (z) => Math.pow(10, interp(VIRA_LOG, z));
-  const fmtP = (p) => (p >= 10 ? String(Math.round(p)) : p >= 1 ? p.toFixed(1) : num(p));
+  const fmtP = (p) => (p >= 10 ? String(Math.round(p)) : p >= 1 ? fixed(p, 1) : num(p));
 
   VIZ.sta = (bar, api) => {
     let z = 0;
     const calm = calmer();
-    const sset = slider(bar, { label: 'Altitude above the surface of Venus', min: 0, max: 70, step: 1, value: z, chars: 5, fmt: (v) => `${Math.round(v)} km` }, (v) => { z = v; caption(); api.kick(); });
+    const sset = slider(bar, { label: T('Altitude above the surface of Venus', 'Hoogte boven het oppervlak van Venus'), min: 0, max: 70, step: 1, value: z, chars: 5, fmt: (v) => `${Math.round(v)} km` }, (v) => { z = v; caption(); api.kick(); });
     const inside = (T, P) => T >= 20 && T <= 1200 && P >= 1 && P <= 150;
     function sentence(zz) {
-      const T = Math.round(venusT(zz)), P = venusP(zz);
+      const Tc = Math.round(venusT(zz)), P = venusP(zz);
+      if (NL) {
+        if (zz === 0) return 'Het oppervlak van Venus: ongeveer 460 °C en 92 bar, heet genoeg om lood te smelten en zo zwaar als de oceaan op 900 m diepte. Dit ligt ruim binnen het bereik van het instrument, dat tot 1200 °C en 150 bar (0,015 GPa) gaat.';
+        if (inside(Tc, P)) return `Venus op ${zz} km hoogte: ongeveer ${minus(Tc)} °C en ${fmtP(P)} bar. Nog binnen het bereik van het instrument, dus deze laag van de atmosfeer kan rechtstreeks worden nagebootst.`;
+        return `Venus op ${zz} km hoogte: ongeveer ${minus(Tc)} °C en ${fmtP(P)} bar. Dit is het wolkengebied, koeler en ijler dan waarvoor het instrument is gebouwd.`;
+      }
       if (zz === 0) return 'The surface of Venus: about 460 °C and 92 bar, hot enough to melt lead and as heavy as the ocean 900 m down. This lies well inside the range of the instrument, which reaches 1200 °C and 150 bar (0.015 GPa).';
-      if (inside(T, P)) return `Venus at ${zz} km altitude: about ${minus(T)} °C and ${fmtP(P)} bar. Still inside the range of the instrument, so this layer of the atmosphere can be reproduced directly.`;
-      return `Venus at ${zz} km altitude: about ${minus(T)} °C and ${fmtP(P)} bar. This is the cloud region, cooler and thinner than the instrument is built for.`;
+      if (inside(Tc, P)) return `Venus at ${zz} km altitude: about ${minus(Tc)} °C and ${fmtP(P)} bar. Still inside the range of the instrument, so this layer of the atmosphere can be reproduced directly.`;
+      return `Venus at ${zz} km altitude: about ${minus(Tc)} °C and ${fmtP(P)} bar. This is the cloud region, cooler and thinner than the instrument is built for.`;
     }
     const caption = () => api.setCap(sentence(z));
     caption();
-    const refs = [['Earth', 15, 1.013, '#5fa8ff'], ['Mars', -63, 0.006, '#d0683e'], ['Titan', -179, 1.47, '#e0a040']];
+    // Other surfaces: [name, name of the surface, °C, bar, colour]. The first, the Earth, sits on the corner of the range box.
+    const refs = [[T('Earth', 'Aarde'), T('Earth surface', 'Aardoppervlak'), 15, 1.013, '#5fa8ff'], ['Mars', T('Mars surface', 'Marsoppervlak'), -63, 0.006, '#d0683e'], ['Titan', T('Titan surface', 'Titanoppervlak'), -179, 1.47, '#e0a040']];
 
     // The tour: from the surface up through the atmosphere, with a rest at each stop.
     const stops = [0, 25, 50, 62];
@@ -726,49 +830,49 @@
         if (api.auto) sset.glide(z, zs);
         const compact = w < 560;
         const L = compact ? 44 : 64, Rm = compact ? 46 : 74, T0 = compact ? 16 : 24, Bm = compact ? 36 : 46;
-        const X = (T) => L + ((T + 200) / 1500) * (w - L - Rm);
+        const X = (c) => L + ((c + 200) / 1500) * (w - L - Rm); // °C to x
         const Y = (p) => T0 + ((3 - Math.log10(p)) / 6) * (h - T0 - Bm);
         ctx.fillStyle = '#070a10'; ctx.fillRect(0, 0, w, h);
         // grid
         ctx.lineWidth = 1;
         const majors = compact ? [0, 400, 800, 1200] : [-200, 0, 200, 400, 600, 800, 1000, 1200];
-        for (let T = -200; T <= 1300; T += 100) {
-          const major = majors.includes(T);
+        for (let c = -200; c <= 1300; c += 100) {
+          const major = majors.includes(c);
           if (compact && !major) continue;
           ctx.strokeStyle = major ? 'rgba(47,59,85,.9)' : 'rgba(47,59,85,.4)';
-          ctx.beginPath(); ctx.moveTo(X(T), T0); ctx.lineTo(X(T), h - Bm); ctx.stroke();
-          if (major) label(ctx, minus(T), X(T), h - Bm + 16, { size: compact ? 10 : 12, color: MUTED, align: 'center' });
+          ctx.beginPath(); ctx.moveTo(X(c), T0); ctx.lineTo(X(c), h - Bm); ctx.stroke();
+          if (major) label(ctx, minus(c), X(c), h - Bm + 16, { size: compact ? 10 : 12, color: MUTED, align: 'center' });
         }
         // pressure: bar on the left, and the same values in GPa (the unit used for the press) on the right
-        const gpa = ['10⁻⁷', '10⁻⁶', '10⁻⁵', '10⁻⁴', '0.001', '0.01', '0.1'];
+        const gpa = ['10⁻⁷', '10⁻⁶', '10⁻⁵', '10⁻⁴', '0.001', '0.01', '0.1'].map((x) => (NL ? x.replace('.', ',') : x));
         for (let e = -3; e <= 3; e++) {
           const yy = Y(Math.pow(10, e));
           ctx.strokeStyle = 'rgba(47,59,85,.9)';
           ctx.beginPath(); ctx.moveTo(L, yy); ctx.lineTo(w - Rm, yy); ctx.stroke();
-          label(ctx, e < 0 ? String(Math.pow(10, e)) : Math.pow(10, e).toLocaleString('en-US'), L - 6, yy, { size: compact ? 10 : 12, color: MUTED, align: 'right', base: 'middle' });
+          label(ctx, Math.pow(10, e).toLocaleString(LOC), L - 6, yy, { size: compact ? 10 : 12, color: MUTED, align: 'right', base: 'middle' });
           label(ctx, gpa[e + 3], w - Rm + 6, yy, { size: compact ? 10 : 12, color: MUTED, base: 'middle' });
         }
-        label(ctx, 'Temperature (°C)', (L + w - Rm) / 2, h - 8, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' });
+        label(ctx, T('Temperature (°C)', 'Temperatuur (°C)'), (L + w - Rm) / 2, h - 8, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' });
         ctx.save(); ctx.translate(compact ? 11 : 16, (T0 + h - Bm) / 2); ctx.rotate(-Math.PI / 2);
-        label(ctx, 'Pressure (bar)', 0, 0, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' }); ctx.restore();
+        label(ctx, T('Pressure (bar)', 'Druk (bar)'), 0, 0, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' }); ctx.restore();
         ctx.save(); ctx.translate(w - (compact ? 5 : 10), (T0 + h - Bm) / 2); ctx.rotate(-Math.PI / 2);
-        label(ctx, 'Pressure (GPa)', 0, 0, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' }); ctx.restore();
+        label(ctx, T('Pressure (GPa)', 'Druk (GPa)'), 0, 0, { size: compact ? 10.5 : 12.5, color: MUTED, align: 'center' }); ctx.restore();
 
         // instrument range
         const ex0 = X(20), ex1 = X(1200), ey0 = Y(150), ey1 = Y(1);
         const pulse = api.still ? 0.14 : 0.12 + 0.04 * Math.sin(t * 1.5);
         ctx.fillStyle = `rgba(255,138,61,${pulse.toFixed(3)})`; ctx.fillRect(ex0, ey0, ex1 - ex0, ey1 - ey0);
         ctx.strokeStyle = ACCENT; ctx.setLineDash([6, 4]); ctx.lineWidth = 1.5; ctx.strokeRect(ex0, ey0, ex1 - ex0, ey1 - ey0); ctx.setLineDash([]);
-        label(ctx, compact ? 'Instrument range' : 'Range of the Venus Surface Simulator', ex1 - 8, ey1 - (compact ? 32 : 26), { size: compact ? 10.5 : 13, weight: 600, color: ACCENT, align: 'right' });
-        if (compact) { label(ctx, 'up to 1200 °C and 150 bar', ex1 - 8, ey1 - 19, { size: 9.5, color: ACCENT, align: 'right' }); label(ctx, '(0.015 GPa)', ex1 - 8, ey1 - 7, { size: 9.5, color: ACCENT, align: 'right' }); }
-        else label(ctx, 'up to 1200 °C and 150 bar (0.015 GPa)', ex1 - 8, ey1 - 9, { size: 12, color: ACCENT, align: 'right' });
+        label(ctx, compact ? T('Instrument range', 'Bereik van het instrument') : T('Range of the Venus Surface Simulator', 'Bereik van de *Venus Surface Simulator*'), ex1 - 8, ey1 - (compact ? 32 : 26), { size: compact ? 10.5 : 13, weight: 600, color: ACCENT, align: 'right' });
+        if (compact) { label(ctx, T('up to 1200 °C and 150 bar', 'tot 1200 °C en 150 bar'), ex1 - 8, ey1 - 19, { size: 9.5, color: ACCENT, align: 'right' }); label(ctx, `(${fixed(0.015, 3)} GPa)`, ex1 - 8, ey1 - 7, { size: 9.5, color: ACCENT, align: 'right' }); }
+        else label(ctx, T('up to 1200 °C and 150 bar (0.015 GPa)', 'tot 1200 °C en 150 bar (0,015 GPa)'), ex1 - 8, ey1 - 9, { size: 12, color: ACCENT, align: 'right' });
 
         // other surfaces for reference
-        for (const [name, T, P, col] of refs) {
-          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(T), Y(P), compact ? 4 : 5.5, 0, TAU); ctx.fill();
-          const left = name === 'Earth'; // Earth sits on the corner of the range box, so its name goes to the lower left
-          label(ctx, compact ? name : `${name} surface`, X(T) + (left ? -9 : 9), Y(P) + (left ? 16 : 4), { size: compact ? 10 : 12, color: col, align: left ? 'right' : 'left' });
-        }
+        refs.forEach(([name, surface, Tc, P, col], k) => {
+          ctx.fillStyle = col; ctx.beginPath(); ctx.arc(X(Tc), Y(P), compact ? 4 : 5.5, 0, TAU); ctx.fill();
+          const left = k === 0; // the Earth sits on the corner of the range box, so its name goes to the lower left
+          label(ctx, compact ? name : surface, X(Tc) + (left ? -9 : 9), Y(P) + (left ? 16 : 4), { size: compact ? 10 : 12, color: col, align: left ? 'right' : 'left' });
+        });
 
         // the atmosphere of Venus from the surface to the clouds
         ctx.lineWidth = compact ? 2.5 : 3.5; ctx.lineCap = 'round';
@@ -782,7 +886,7 @@
           const xx = X(venusT(zz)), yy = Y(venusP(zz));
           ctx.fillStyle = '#0b0e14'; ctx.strokeStyle = '#ffe2a8'; ctx.lineWidth = 1.5;
           ctx.beginPath(); ctx.arc(xx, yy, 3, 0, TAU); ctx.fill(); ctx.stroke();
-          if (zz === 0) label(ctx, 'Venus surface', xx + 9, yy + 4, { size: compact ? 9.5 : 11.5, color: '#ffe2a8' });
+          if (zz === 0) label(ctx, T('Venus surface', 'Oppervlak van Venus'), xx + 9, yy + 4, { size: compact ? 9.5 : 11.5, color: '#ffe2a8' });
           else if (Math.abs(zz - z) > 4) label(ctx, `${zz} km`, xx + 9, yy + 13, { size: compact ? 9.5 : 11.5, color: '#ffe2a8' });
         }
         // marker
@@ -790,7 +894,7 @@
         ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.shadowColor = '#fff'; ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.arc(mx, my, pr, 0, TAU); ctx.stroke(); ctx.shadowBlur = 0;
         ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(mx, my, 3.5, 0, TAU); ctx.fill();
-        const txt = `Venus, ${zs} km: ${minus(Math.round(venusT(zs)))} °C, ${fmtP(venusP(zs))} bar`;
+        const txt = `Venus, ${zs} km: ${minus(Math.round(venusT(zs)))} °C${T(',', ' ·')} ${fmtP(venusP(zs))} bar`;
         const fs = compact ? 11 : 13.5, tw = measure(ctx, txt, fs, 600) + 16;
         const tx = clamp(mx - tw / 2, L + 4, w - Rm - tw - 2), ty = my + 18 + fs + 10 > h - Bm ? my - 20 - fs - 8 : my + 18;
         ctx.fillStyle = 'rgba(7,10,16,.9)'; box(ctx, tx, ty, tw, fs + 12, 6); ctx.fill();
@@ -802,43 +906,55 @@
 
   /* ---------- 4. Gas-mixing furnace: gas mixture and oxygen fugacity ---------- */
   VIZ.furnace = (bar, api) => {
-    let co = 5, T = 1200, pref = 0, so2 = false; // pref: pressure for the reference lines in GPa, where 0 stands for 1 bar
+    let co = 5, Tc = 1200, pref = 0, so2 = false; // Tc: temperature in °C. pref: pressure for the reference lines in GPa, where 0 stands for 1 bar
     const calmCo = calmer(), calmP = calmer();
     const r = rng(11);
     const parts = Array.from({ length: 110 }, () => ({ x: r(), y: r(), u: r(), s: 0.5 + r() * 0.9, p: r() * TAU }));
     function calc(c = co) {
-      const Tk = T + 273.15, ratio = (100 - c) / c;
+      const Tk = Tc + 273.15, ratio = (100 - c) / c;
       const logf = 2 * Math.log10(ratio) - 29502 / Tk + 9.069; // CO + 1/2 O2 = CO2, ideal gas at 1 bar
       const iw = -27489 / Tk + 6.702, qfm = -25096.3 / Tk + 8.735;
       return { logf, dIW: logf - iw, qfmIW: qfm - iw };
     }
     // How far a reference line lies above its place at 1 bar when the pressure is p (in GPa).
     // After Frost (1991): the term C (P - 1) / T, with P in bar and T in kelvin. C is 0.055 for IW and 0.110 for QFM.
-    const lift = (coef, p = pref) => (coef * p * 1e4) / (T + 273.15);
-    const fmtRef = (v) => (v < 0.05 ? '1 bar' : `${v.toFixed(1)} GPa`);
-    const signed = (v) => `${v >= 0 ? '+' : '−'}${Math.abs(v).toFixed(1)}`;
+    const lift = (coef, p = pref) => (coef * p * 1e4) / (Tc + 273.15);
+    const fmtRef = (v) => (v < 0.05 ? '1 bar' : `${fixed(v, 1)} GPa`);
+    const signed = (v) => `${v >= 0 ? '+' : '−'}${fixed(Math.abs(v), 1)}`;
     // The sentence under the picture names the kind of conditions, so it changes only when the result moves to another kind.
     function sentence(c, p) {
       const d = calc(c).dIW;
-      const where = d < -3 ? 'Strongly reduced, approaching the conditions under which Mercury formed.'
-        : d < -1 ? 'Reduced conditions where metallic iron is stable, as in the interiors of the Moon and the asteroid Vesta.'
-        : d < 1.5 ? 'Close to the iron–wüstite buffer, like the more reduced magmas of Mars.'
-        : d < 3.5 ? 'In the range shared by Martian magmas and the more reduced parts of the upper mantle of the Earth.'
-        : d < 5 ? 'Like the upper mantle of the Earth, near the quartz–fayalite–magnetite buffer.'
-        : 'More oxidised than most mantle rocks, towards the conditions of planetary surfaces.';
-      const deep = p >= 0.05 ? ` Deeper inside a planet the reference lines lie at a higher oxygen fugacity: at ${p.toFixed(1)} GPa, iron–wüstite by ${lift(0.055, p).toFixed(1)} and QFM by ${lift(0.11, p).toFixed(1)} log units. The furnace itself works at 1 bar.` : '';
-      const sulfur = so2 ? ' With SO₂ added, sulfur enters the gas as well, as in the atmosphere of Venus. The value shown is for the CO₂–CO part only.' : '';
+      const where = NL
+        ? (d < -3 ? 'Sterk gereduceerd, in de buurt van de omstandigheden waaronder Mercurius is ontstaan.'
+          : d < -1 ? 'Gereduceerde omstandigheden waarbij metallisch ijzer stabiel is, zoals in het inwendige van de Maan en de asteroïde Vesta.'
+          : d < 1.5 ? 'Dicht bij de ijzer-wüstietbuffer, zoals de meer gereduceerde magma’s van Mars.'
+          : d < 3.5 ? 'In het bereik dat magma’s van Mars delen met de meer gereduceerde delen van de bovenmantel van de Aarde.'
+          : d < 5 ? 'Zoals de bovenmantel van de Aarde, dicht bij de kwarts-fayaliet-magnetietbuffer.'
+          : 'Sterker geoxideerd dan de meeste mantelgesteenten, richting de omstandigheden aan planeetoppervlakken.')
+        : (d < -3 ? 'Strongly reduced, approaching the conditions under which Mercury formed.'
+          : d < -1 ? 'Reduced conditions where metallic iron is stable, as in the interiors of the Moon and the asteroid Vesta.'
+          : d < 1.5 ? 'Close to the iron–wüstite buffer, like the more reduced magmas of Mars.'
+          : d < 3.5 ? 'In the range shared by Martian magmas and the more reduced parts of the upper mantle of the Earth.'
+          : d < 5 ? 'Like the upper mantle of the Earth, near the quartz–fayalite–magnetite buffer.'
+          : 'More oxidised than most mantle rocks, towards the conditions of planetary surfaces.');
+      const a = fixed(lift(0.055, p), 1), b = fixed(lift(0.11, p), 1);
+      const deep = p < 0.05 ? ''
+        : NL ? ` Dieper in een planeet liggen de referentielijnen bij een hogere zuurstoffugaciteit: bij ${fixed(p, 1)} GPa ligt ijzer-wüstiet ${a} en QFM ${b} log-eenheden hoger. De oven zelf werkt bij 1 bar.`
+        : ` Deeper inside a planet the reference lines lie at a higher oxygen fugacity: at ${fixed(p, 1)} GPa, iron–wüstite by ${a} and QFM by ${b} log units. The furnace itself works at 1 bar.`;
+      const sulfur = !so2 ? ''
+        : T(' With SO₂ added, sulfur enters the gas as well, as in the atmosphere of Venus. The value shown is for the CO₂–CO part only.',
+          ' Met SO₂ erbij komt er ook zwavel in het gas, zoals in de atmosfeer van Venus. De getoonde waarde geldt alleen voor het CO₂–CO-deel.');
       return where + deep + sulfur;
     }
     const caption = () => api.setCap(sentence(co, pref));
 
-    const sco = slider(bar, { label: 'CO in the CO₂–CO mixture', min: 0.5, max: 99.5, step: 0.5, value: co, chars: 6, fmt: (v) => `${num(v, 3)}%` }, (v) => { co = v; caption(); api.kick(); });
-    slider(bar, { label: 'Temperature', min: 900, max: 1500, step: 10, value: T, chars: 7, fmt: (v) => `${v} °C` }, (v) => { T = v; caption(); api.kick(); });
-    const spr = slider(bar, { label: 'Pressure for the reference lines', min: 0, max: 3.5, step: 0.1, value: pref, chars: 7, fmt: fmtRef }, (v) => { pref = v; caption(); api.kick(); });
-    toggle(bar, 'Add SO₂', (on) => { so2 = on; caption(); api.kick(); });
+    const sco = slider(bar, { label: T('CO in the CO₂–CO mixture', 'CO in het CO₂–CO-mengsel'), min: 0.5, max: 99.5, step: 0.5, value: co, chars: 6, fmt: (v) => `${num(v, 3)}%` }, (v) => { co = v; caption(); api.kick(); });
+    slider(bar, { label: T('Temperature', 'Temperatuur'), min: 900, max: 1500, step: 10, value: Tc, chars: 7, fmt: (v) => `${v} °C` }, (v) => { Tc = v; caption(); api.kick(); });
+    const spr = slider(bar, { label: T('Pressure for the reference lines', 'Druk voor de referentielijnen'), min: 0, max: 3.5, step: 0.1, value: pref, chars: 7, fmt: fmtRef }, (v) => { pref = v; caption(); api.kick(); });
+    toggle(bar, T('Add SO₂', 'SO₂ toevoegen'), (on) => { so2 = on; caption(); api.kick(); });
     caption();
     const hot = (Tc) => { const u = clamp((Tc - 900) / 600, 0, 1); return u < 0.5 ? mix('ff4a1a', 'ffa23a', u * 2) : mix('ffa23a', 'fff0b0', (u - 0.5) * 2); };
-    const bodies = [['Upper mantle of the Earth', 1.5, 5, '#5fa8ff'], ['Mars', -1, 3.5, '#d0683e'], ['Moon', -2, 0, '#b9bcc4'], ['Vesta', -2.5, -1, '#9c948a'], ['Mercury', -7, -3, '#c9b79c']];
+    const bodies = [[T('Upper mantle of the Earth', 'Bovenmantel van de Aarde'), 1.5, 5, '#5fa8ff'], ['Mars', -1, 3.5, '#d0683e'], [T('Moon', 'Maan'), -2, 0, '#b9bcc4'], ['Vesta', -2.5, -1, '#9c948a'], [T('Mercury', 'Mercurius'), -7, -3, '#c9b79c']];
 
     // The tour: from an oxidising to a reducing mixture, with one stop that shows the reference lines under pressure.
     // The mixture glides evenly along the scale of the picture, which is the logarithm of the ratio of CO₂ to CO.
@@ -868,7 +984,7 @@
         /* left: the furnace tube */
         const px0 = compact ? w * 0.09 : w * 0.07, pw = compact ? w * 0.15 : w * 0.11, py0 = h * 0.08, py1 = h * 0.9;
         const fy0 = h * 0.26, fy1 = h * 0.72, cxm = px0 + pw / 2, cym = (fy0 + fy1) / 2, pad = compact ? 12 : 22;
-        const glowC = hot(T);
+        const glowC = hot(Tc);
         ctx.fillStyle = '#232a38'; box(ctx, px0 - pad, fy0, pw + 2 * pad, fy1 - fy0, 8); ctx.fill();
         ctx.strokeStyle = LINE; ctx.lineWidth = 1; box(ctx, px0 - pad, fy0, pw + 2 * pad, fy1 - fy0, 8); ctx.stroke();
         for (let i = 0; i < 7; i++) { // heating elements
@@ -899,10 +1015,10 @@
         ctx.beginPath(); ctx.arc(cxm, cym, 9, 0, TAU); ctx.stroke();
         ctx.fillStyle = glowC; ctx.shadowColor = glowC; ctx.shadowBlur = 16;
         ctx.beginPath(); ctx.arc(cxm, cym, 6, 0, TAU); ctx.fill(); ctx.shadowBlur = 0;
-        label(ctx, 'gas out', cxm, py0 - 4, { size: compact ? 9.5 : 11, color: MUTED, align: 'center' });
+        label(ctx, T('gas out', 'gas uit'), cxm, py0 - 4, { size: compact ? 9.5 : 11, color: MUTED, align: 'center' });
         label(ctx, 'gas in', cxm, py1 + 13, { size: compact ? 9.5 : 11, color: MUTED, align: 'center' });
         if (!compact) {
-          label(ctx, `${T} °C`, px0 + pw + pad + 8, cym, { size: 13, weight: 600, color: glowC });
+          label(ctx, `${Tc} °C`, px0 + pw + pad + 8, cym, { size: 13, weight: 600, color: glowC });
           label(ctx, '1 bar', px0 + pw + pad + 8, cym + 16, { size: 11, color: MUTED });
         }
 
@@ -932,7 +1048,7 @@
           }
           label(ctx, name, xb, ay + (compact ? 26 : 30), { size: compact ? 9.5 : 11, color: refCol, align: 'center' });
         }
-        if (ps >= 0.05) label(ctx, compact ? `lines at ${ps.toFixed(1)} GPa` : `Reference lines at ${ps.toFixed(1)} GPa`, ax1, (compact ? 16 : 24) + 4, { size: compact ? 10 : 12, color: VIOLET, align: 'right' });
+        if (ps >= 0.05) label(ctx, `${compact ? T('lines at', 'lijnen bij') : T('Reference lines at', 'Referentielijnen bij')} ${fixed(ps, 1)} GPa`, ax1, (compact ? 16 : 24) + 4, { size: compact ? 10 : 12, color: VIOLET, align: 'right' });
         // planetary ranges
         bodies.forEach(([name, a, b, col], i) => {
           const yy = rowTop + rh * i + rh * 0.62, bh = Math.min(12, rh * 0.34);
@@ -946,18 +1062,22 @@
           ctx.beginPath(); ctx.moveTo(AX(d), ay); ctx.lineTo(AX(d), ay + 4); ctx.stroke();
           label(ctx, d > 0 ? `+${d}` : minus(d), AX(d), ay + 15, { size: compact ? 9.5 : 11, color: MUTED, align: 'center' });
         }
-        label(ctx, compact ? '← reduced      oxidised →' : '← more reduced      log fO₂ relative to the iron–wüstite buffer at 1 bar      more oxidised →', (ax0 + ax1) / 2, h - (compact ? 5 : 8), { size: compact ? 9.5 : 11.5, color: MUTED, align: 'center' });
+        // the axis title sits under the middle of the axis, or as close to it as fits; a long title gets a smaller size
+        const axisT = compact ? T('← reduced      oxidised →', '← gereduceerd      geoxideerd →')
+          : T('← more reduced      log fO₂ relative to the iron–wüstite buffer at 1 bar      more oxidised →', '← meer gereduceerd      log fO₂ ten opzichte van de ijzer-wüstietbuffer bij 1 bar      meer geoxideerd →');
+        const axisS = compact ? 9.5 : clamp(11.5 * (w - 16) / measure(ctx, axisT, 11.5), 9.5, 11.5), axisW = measure(ctx, axisT, axisS);
+        label(ctx, axisT, clamp((ax0 + ax1) / 2, axisW / 2 + 8, w - axisW / 2 - 8), h - (compact ? 5 : 8), { size: axisS, color: MUTED, align: 'center' });
         // range reachable with CO2-CO mixtures at this temperature
         const lo = calc(99.5).dIW, hi = calc(0.5).dIW;
         ctx.strokeStyle = BLUE; ctx.lineWidth = 2;
         ctx.beginPath(); ctx.moveTo(AX(lo), ay - 8); ctx.lineTo(AX(hi), ay - 8); ctx.moveTo(AX(lo), ay - 12); ctx.lineTo(AX(lo), ay - 4); ctx.moveTo(AX(hi), ay - 12); ctx.lineTo(AX(hi), ay - 4); ctx.stroke();
-        if (!compact) label(ctx, 'range of CO₂–CO mixtures', AX(lo) - 10, ay - 8, { size: 11, color: BLUE, align: 'right', base: 'middle' });
+        if (!compact) label(ctx, T('range of CO₂–CO mixtures', 'bereik van CO₂–CO-mengsels'), AX(lo) - 10, ay - 8, { size: 11, color: BLUE, align: 'right', base: 'middle' });
         // marker, with the result in numbers
         const mx = AX(clamp(c.dIW, -8, 8));
         ctx.strokeStyle = ACCENT; ctx.lineWidth = 2; ctx.shadowColor = ACCENT; ctx.shadowBlur = 12;
         ctx.beginPath(); ctx.moveTo(mx, rowTop - 14); ctx.lineTo(mx, ay); ctx.stroke(); ctx.shadowBlur = 0;
         const txt = `IW ${signed(shown.dIW)}`, fz = compact ? 12 : 15, tw = measure(ctx, txt, fz, 700) + 16;
-        const more = `log fO₂ ≈ ${minus(shown.logf.toFixed(1))}`, fm = compact ? 10 : 12, mw = measure(ctx, more, fm);
+        const more = `log fO₂ ≈ ${minus(fixed(shown.logf, 1))}`, fm = compact ? 10 : 12, mw = measure(ctx, more, fm);
         const tx = clamp(mx - tw / 2, ax0, ax1 - tw), ty = rowTop - 14 - fz - 12;
         ctx.fillStyle = ACCENT; box(ctx, tx, ty, tw, fz + 10, 6); ctx.fill();
         label(ctx, txt, tx + 8, ty + fz + 2, { size: fz, weight: 700, color: '#1a0f05' });
@@ -971,10 +1091,17 @@
   VIZ.clouds = (bar, api) => {
     let z = 55;
     const calm = calmer();
-    const sset = slider(bar, { label: 'Altitude', min: 42, max: 73, step: 0.5, value: z, chars: 7, fmt: (v) => `${num(v, 3)} km` }, (v) => { z = v; caption(); api.kick(); });
+    const sset = slider(bar, { label: T('Altitude', 'Hoogte'), min: 42, max: 73, step: 0.5, value: z, chars: 7, fmt: (v) => `${num(v, 3)} km` }, (v) => { z = v; caption(); api.kick(); });
     function sentence(zz) {
-      const T = Math.round(venusT(zz)), P = fmtP(venusP(zz));
-      const s = `At ${num(zz, 3)} km: about ${minus(T)} °C and ${P} bar. `;
+      const Tc = minus(Math.round(venusT(zz))), P = fmtP(venusP(zz));
+      if (NL) {
+        return `Op ${num(zz, 3)} km: ongeveer ${Tc} °C en ${P} bar. ${zz < 47.5 ? 'Onder de wolken is het te heet voor druppels zwavelzuur; die verdampen tot een dunne nevel.'
+          : zz < 50.5 ? 'De onderste wolkenlaag: het dichtste deel van de wolken, met de grootste druppels.'
+          : zz < 56.5 ? 'De middelste wolkenlaag: rond 55 km ligt de temperatuur dicht bij kamertemperatuur en is de druk ongeveer de helft van die op zeeniveau op Aarde.'
+          : zz <= 70 ? 'De bovenste wolkenlaag: onder het vriespunt, en door winden van ongeveer 100 m/s rond de planeet gejaagd.'
+          : 'Boven de wolkentoppen: dunne nevel en de koude hogere atmosfeer.'}`;
+      }
+      const s = `At ${num(zz, 3)} km: about ${Tc} °C and ${P} bar. `;
       return s + (zz < 47.5 ? 'Below the clouds it is too hot for droplets of sulfuric acid, which evaporate into a thin haze.'
         : zz < 50.5 ? 'The lower cloud deck: the densest part of the clouds, with the largest droplets.'
         : zz < 56.5 ? 'The middle cloud deck: near 55 km the temperature is close to room temperature and the pressure about half that at sea level on Earth.'
@@ -992,8 +1119,10 @@
       if (u < 0.95) return { alt: 56.5 + 13.5 * a, x: r(), s: 0.8 + r() * 0.7, al: 0.42 };
       return { alt: 70 + 5 * a, x: r(), s: 0.7, al: 0.2 };
     });
-    const decks = [[70, 75, 'Upper haze'], [56.5, 70, 'Upper cloud'], [50.5, 56.5, 'Middle cloud'], [47.5, 50.5, 'Lower cloud'], [40, 47.5, 'Haze below the clouds']];
-    const steps = ['Sulfuric acid takes up nitrogen-bearing organic molecules', 'The excess acid evaporates', 'An ionic liquid remains'];
+    const decks = [[70, 75, T('Upper haze', 'Bovenste nevel')], [56.5, 70, T('Upper cloud', 'Bovenste wolkenlaag')], [50.5, 56.5, T('Middle cloud', 'Middelste wolkenlaag')],
+      [47.5, 50.5, T('Lower cloud', 'Onderste wolkenlaag')], [40, 47.5, T('Haze below the clouds', 'Nevel onder de wolken')]];
+    const steps = NL ? ['Zwavelzuur neemt stikstofhoudende organische moleculen op', 'Het overtollige zuur verdampt', 'Er blijft een ionische vloeistof over']
+      : ['Sulfuric acid takes up nitrogen-bearing organic molecules', 'The excess acid evaporates', 'An ionic liquid remains'];
 
     // The tour: the balloon visits each cloud deck and rests there.
     const stops = [55, 63, 72, 49, 44.5];
@@ -1045,8 +1174,10 @@
         const iw = compact ? w * 0.47 : w * 0.31, ih = compact ? h * 0.6 : h - 32, ix = w - iw - (compact ? 8 : 16), iy = compact ? 8 : 16;
         ctx.fillStyle = 'rgba(8,11,18,.86)'; box(ctx, ix, iy, iw, ih, 12); ctx.fill();
         ctx.strokeStyle = 'rgba(255,255,255,.18)'; ctx.lineWidth = 1; box(ctx, ix, iy, iw, ih, 12); ctx.stroke();
-        label(ctx, compact ? 'In the laboratory' : 'Laboratory result', ix + 12, iy + (compact ? 17 : 22), { size: compact ? 9.5 : 11.5, color: MUTED });
-        label(ctx, compact ? 'From acid to ionic liquid' : 'How an ionic liquid forms', ix + 12, iy + (compact ? 32 : 42), { size: compact ? 11 : 14, weight: 700 });
+        label(ctx, compact ? T('In the laboratory', 'In het laboratorium') : T('Laboratory result', 'Laboratoriumresultaat'), ix + 12, iy + (compact ? 17 : 22), { size: compact ? 9.5 : 11.5, color: MUTED });
+        const head = { size: compact ? 11 : 14, weight: 700 };
+        lines(ctx, compact ? T('From acid to ionic liquid', 'Van zuur tot ionische vloeistof') : T('How an ionic liquid forms', 'Hoe een ionische vloeistof ontstaat'), iw - 24, head)
+          .forEach((str, i) => label(ctx, str, ix + 12, iy + (compact ? 32 : 42) + i * head.size * 1.2, head));
         const cyc = 12, ph = api.still ? 11 : t % cyc, stage = Math.min(2, Math.floor(ph / 4)), u = (ph % 4) / 4;
         const dcx = ix + iw / 2, dcy = iy + ih * (compact ? 0.5 : 0.44), R0 = Math.min(iw, ih) * 0.2;
         const R = stage === 0 ? R0 : stage === 1 ? lerp(R0, R0 * 0.62, ease(u)) : R0 * 0.62;
@@ -1142,8 +1273,8 @@
       if (on === shown) return;
       shown = on;
       btn.querySelector('path').setAttribute('d', on ? ICON.pause : ICON.play);
-      btn.querySelector('span').textContent = on ? 'Pause' : 'Play';
-      btn.setAttribute('aria-label', on ? 'Pause the animation' : 'Play the animation');
+      btn.querySelector('span').textContent = on ? T('Pause', 'Pauze') : T('Play', 'Afspelen');
+      btn.setAttribute('aria-label', on ? T('Pause the animation', 'De animatie pauzeren') : T('Play the animation', 'De animatie afspelen'));
     };
     paint();
     el.insertBefore(btn, canvas);

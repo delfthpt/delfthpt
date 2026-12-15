@@ -1,9 +1,9 @@
 // Shows the built site on your own computer the way GitHub Pages serves it:
-// /people shows people.html, and an unknown address shows 404.html.
+// /people shows people.html, /nl sends you on to /nl/, and an unknown address shows 404.html.
 // Usage: node build.mjs && node preview.mjs        (then open http://localhost:8000)
 //        node preview.mjs 8080                     (another port)
 import { createServer } from 'node:http';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 
 const root = resolve('dist');
@@ -17,6 +17,12 @@ const types = {
 createServer(async (req, res) => {
   let path = '/';
   try { path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); } catch (e) { /* keep "/" */ }
+  const asked = resolve(root, `.${path}`);
+  if (!path.endsWith('/') && asked.startsWith(root + sep)) {
+    // a folder such as /nl: GitHub Pages answers with a redirect to /nl/
+    const isFolder = await stat(asked).then((s) => s.isDirectory(), () => false);
+    if (isFolder) { res.writeHead(301, { Location: `${path}/` }); res.end(); return; }
+  }
   if (path.endsWith('/')) path += 'index.html';
   const file = resolve(root, `.${path}`);
   const inside = file.startsWith(root + sep);

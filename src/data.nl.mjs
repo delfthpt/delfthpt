@@ -308,7 +308,7 @@ export const ui = {
   Menu: 'Menu',
   Main: 'Hoofdmenu',
   'Skip to content': 'Naar de inhoud',
-  'Choose language': 'Taal kiezen',
+  'Choose language': 'Taal',
   Site: 'Site',
   'Send us a message': 'Stuur ons een bericht',
   'Maintained by the lab team. No cookies, no tracking.': 'Onderhouden door het labteam. Geen cookies, geen tracking.',

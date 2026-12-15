@@ -98,7 +98,7 @@ export const projects = {
 export const worlds = {
   venus: { name: 'Venus', d: 'Onze voornaamste focus: vulkanisme, oppervlakteverwering en de uitwisseling van vluchtige stoffen tussen inwendige, oppervlak, atmosfeer en wolken.' },
   earth: { name: 'Aarde', d: 'De vroegste korst en de omstandigheden op de vroege Aarde, afgelezen uit de chemie van Hadeïsche zirkonen.' },
-  moon: { name: 'Maan', d: 'Kernvorming en de kristallisatie van de magmaoceaan van de Maan.' },
+  moon: { name: 'Maan', d: 'Kernvorming en de kristallisatie van de magma-oceaan van de Maan.' },
   mars: { name: 'Mars', d: 'Eerder werk over de samenstelling van de kern en de verarming aan vluchtige elementen in de mantel.' },
   mercury: { name: 'Mercurius', d: 'Differentiatie van een planeet die onder sterk gereduceerde omstandigheden is ontstaan.' },
   asteroid: { name: 'Asteroïden', d: 'Kernvorming in Vesta en het verlies van vluchtige elementen uit gesmolten, metaalrijke planetesimalen.' },
@@ -111,7 +111,7 @@ export const people = {
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'Geochemie', 'EPMA', 'LA-ICP-MS'],
     links: [['Google Scholar', 'https://scholar.google.nl/citations?user=RnRn5XYAAAAJ&hl=nl'], ['TU Delft-profiel', 'https://www.tudelft.nl/staff/e.s.steenstra']] },
   'Anneke Royakkers, MSc': { role: 'Promovendus',
-    bio: 'Anneke is eerstejaars promovendus en bestudeert de chemische signaturen in zirkoonmineralen van de vroege Aarde en de vroege Maan. Zo wil ze beter begrijpen hoe smeltsamenstelling, druk, temperatuur en watergehalte de isotopenfractionering in het mineraal zirkoon beïnvloeden, wat nieuwe informatie geeft over de omgeving in het Hadeïcum. Op dit moment onderzoekt ze wanneer zirkoon kristalliseerde in de magmaoceaan van de Maan, om de ouderdom en de evolutie van de vroege Maan beter te begrijpen. Ze voert experimenten uit bij hoge druk en hoge temperatuur en bestudeert de isotopenfractionering van hoofd- en sporenelementen in zirkoon met geavanceerde geochemische technieken.',
+    bio: 'Anneke is eerstejaars promovendus en bestudeert de chemische signaturen in zirkoonmineralen van de vroege Aarde en de vroege Maan. Zo wil ze beter begrijpen hoe smeltsamenstelling, druk, temperatuur en watergehalte de isotopenfractionering in het mineraal zirkoon beïnvloeden, wat nieuwe informatie geeft over de omgeving in het Hadeïcum. Op dit moment onderzoekt ze wanneer zirkoon kristalliseerde in de magma-oceaan van de Maan, om de ouderdom en de evolutie van de vroege Maan beter te begrijpen. Ze voert experimenten uit bij hoge druk en hoge temperatuur en bestudeert de isotopenfractionering van hoofd- en sporenelementen in zirkoon met geavanceerde geochemische technieken.',
     tags: ['Experimenten bij hoge druk en hoge temperatuur', 'Geochemie', 'EPMA-analyses', 'LA-ICP-MS'] },
   'Guus Aerts, MSc': { role: 'Promovendus',
     bio: 'Guus begon in september 2024 aan zijn promotieonderzoek, na een bachelor en master aan de Vrije Universiteit Amsterdam. Hij studeerde *Geology & Geochemistry*, met de specialisaties *Petrology* en *Planetary Science*, en schreef zijn scriptie bij prof. dr. Wim van Westrenen. Nu werkt hij in Delft in de groep van dr. Steenstra, waar hij met experimenten bij hoge druk en hoge temperatuur vulkanische processen op Venus bestudeert. Zijn huidige onderzoek richt zich op de vulkanische ontgassing van fosfor, carbonaatsmelten als mogelijke bron van de canali op Venus, en de viscositeit van partiële smelten in de korst van Venus.',
@@ -133,14 +133,14 @@ export const instruments = {
     alt: 'De *end-loaded piston cylinder*-pers met drukmeters en bedieningspaneel',
     cap: 'De *end-loaded piston cylinder*-pers.',
     extra: {
-      'run-product-silicate-melt.jpg': { short: 'Silicaatsmelt en gas', alt: 'Geannoteerd elektronenbeeld in grijstinten van een monstercapsule met een afgeronde plas silicaatsmelt en een gasbel',
-        cap: 'Elektronenbeeld van een experiment bij 1300 °C en 0,85 GPa (samenstelling OIB+Ca): silicaatsmelt (SM) en gas in de monstercapsule.' },
-      'run-product-carbonate-melt.jpg': { short: 'Carbonaatsmelt', alt: 'Geannoteerd elektronenbeeld in grijstinten van een monster met een laag carbonaatsmelt boven silicaatkristallen en holtes met silicaatsmelt',
-        cap: 'Elektronenbeeld van een experiment bij 1100 °C en 1,7 GPa (samenstelling OIB+Na): carbonaatsmelt, silicaatsmelt en silicaatkristallen in de monstercapsule.' },
-      'run-product-bse.jpg': { short: 'Kristallen in een monster', alt: 'Elektronenmicroscoopbeeld in grijstinten met hoekige kristallen in een fijnkorrelige matrix',
-        cap: 'Elektronenmicroscoopbeeld van een experimenteel monster.' },
+      'run-product-silicate-melt.jpg': { short: 'Silicaatsmelt en gas', alt: 'Geannoteerd elektronenbeeld in grijstinten van een samplecapsule met een afgeronde plas silicaatsmelt en een gasbel',
+        cap: 'Elektronenbeeld van een experiment bij 1300 °C en 0,85 GPa (samenstelling OIB+Ca): silicaatsmelt (SM) en gas in de samplecapsule.' },
+      'run-product-carbonate-melt.jpg': { short: 'Carbonaatsmelt', alt: 'Geannoteerd elektronenbeeld in grijstinten van een sample met een laag carbonaatsmelt boven silicaatkristallen en holtes met silicaatsmelt',
+        cap: 'Elektronenbeeld van een experiment bij 1100 °C en 1,7 GPa (samenstelling OIB+Na): carbonaatsmelt, silicaatsmelt en silicaatkristallen in de samplecapsule.' },
+      'run-product-bse.jpg': { short: 'Kristallen in een sample', alt: 'Elektronenmicroscoopbeeld in grijstinten met hoekige kristallen in een fijnkorrelige matrix',
+        cap: 'Elektronenmicroscoopbeeld van een experimenteel sample.' },
       'capsule-welder.jpg': { short: 'Capsules dichtlassen', alt: 'Een precisielasapparaat en een stereomicroscoop op een werkbank',
-        cap: 'Precisielasapparaat met stereomicroscoop, waarmee de platina monstercapsules voor de *piston cylinder*-pers worden dichtgelast.' },
+        cap: 'Precisielasapparaat met stereomicroscoop, waarmee de platina samplecapsules voor de *piston cylinder*-pers worden dichtgelast.' },
     },
     specs: [['Tot 3,5 GPa', 'druk'], ['Tot 1600 °C', 'temperatuur']],
     text: 'De *Bristol-type* *end-loaded piston cylinder*-pers is een experimenteel hogedrukapparaat waarmee de fysische en chemische eigenschappen van planetaire materialen worden onderzocht onder omstandigheden zoals die in het inwendige van planeten heersen. Het ontwerp maakt experimenten bij hoge druk en hoge temperatuur mogelijk op geologische materialen, waaronder silicaatgesteenten, mineralen en metaallegeringen, tot 3,5 GPa en 1600 °C. Het systeem is geschikt voor onderzoek naar fase-evenwichten, smeltrelaties, mineraalstabiliteit en de chemische verdeling van elementen onder gecontroleerde druk en temperatuur. Het ondersteunt experimentele studies naar planetaire differentiatie, magmavorming en de evolutie van rotsachtige hemellichamen, waaronder de Aarde, Venus, Mars en het inwendige van planeten in bredere zin. Binnen het laboratorium voor planetaire materialen biedt de pers een experimenteel platform om, afhankelijk van het hemellichaam, omstandigheden van ondiep tot diep in het inwendige na te bootsen en de processen te bepalen die het ontstaan en de evolutie van die hemellichamen sturen.',
@@ -163,7 +163,7 @@ export const instruments = {
         cap: 'Detailopname van de *Venus Surface Simulator*. Het label waarschuwt dat alle vocht moet worden verwijderd vóór experimenten met CO₂, vanwege het risico op corrosie.' },
     },
     specs: [['Tot 1200 °C', 'temperatuur'], ['Tot 150 bar', 'druk'], ['TGA en DSC', 'massa en warmtestroom tegelijk']],
-    text: 'De LINSEIS STA HP3 is een systeem voor simultane thermische analyse, ontworpen om de thermische eigenschappen en het gedrag van materialen te onderzoeken onder gecontroleerde experimentele omstandigheden, tot 1200 °C en 150 bar. Door thermogravimetrische analyse (TGA) te combineren met differentiële scanningcalorimetrie (DSC) meet het instrument veranderingen in de massa van een monster en in de warmtestroom als functie van temperatuur en tijd. Zo kunnen thermische stabiliteit, ontleding, oxidatie, faseovergangen en endotherme of exotherme reacties worden gekarakteriseerd. Door het hoge temperatuurbereik is het instrument geschikt voor onderzoek aan geologische en planetaire materialen, waaronder mineralen, gesteenten en synthetische analogen, onder een gecontroleerde atmosfeer. De vijandige omstandigheden aan het oppervlak van Venus kunnen zelfs rechtstreeks in de opstelling worden nagebootst. Binnen het laboratorium voor planetaire materialen ondersteunt het instrument studies naar de thermische evolutie en chemische stabiliteit van planetaire materialen, en helpt het processen te bepalen zoals mineraalomzettingen, het vrijkomen van vluchtige stoffen en hogetemperatuurreacties die van belang zijn voor het inwendige en het oppervlak van planeten.',
+    text: 'De LINSEIS STA HP3 is een systeem voor simultane thermische analyse, ontworpen om de thermische eigenschappen en het gedrag van materialen te onderzoeken onder gecontroleerde experimentele omstandigheden, tot 1200 °C en 150 bar. Door thermogravimetrische analyse (TGA) te combineren met differentiële scanningcalorimetrie (DSC) meet het instrument veranderingen in de massa van een sample en in de warmtestroom als functie van temperatuur en tijd. Zo kunnen thermische stabiliteit, ontleding, oxidatie, faseovergangen en endotherme of exotherme reacties worden gekarakteriseerd. Door het hoge temperatuurbereik is het instrument geschikt voor onderzoek aan geologische en planetaire materialen, waaronder mineralen, gesteenten en synthetische analogen, onder een gecontroleerde atmosfeer. De vijandige omstandigheden aan het oppervlak van Venus kunnen zelfs rechtstreeks in de opstelling worden nagebootst. Binnen het laboratorium voor planetaire materialen ondersteunt het instrument studies naar de thermische evolutie en chemische stabiliteit van planetaire materialen, en helpt het processen te bepalen zoals mineraalomzettingen, het vrijkomen van vluchtige stoffen en hogetemperatuurreacties die van belang zijn voor het inwendige en het oppervlak van planeten.',
     vizTitle: 'Welke werelden passen in het instrument?',
     vizFallback: 'Het oppervlak van Venus, met ongeveer 460 °C en 92 bar, ligt ruim binnen het bereik van het instrument, net als de hele lagere atmosfeer tot aan de onderkant van de wolken.',
     vizNote: 'Waarden voor de atmosfeer van Venus zijn bij benadering, naar de *Venus International Reference Atmosphere*. Het gekleurde vlak volgt de opgegeven maxima van het instrument. De as rechts geeft dezelfde drukken in GPa, de eenheid die voor de pers wordt gebruikt: 150 bar is 0,015 GPa.' },
@@ -171,7 +171,7 @@ export const instruments = {
     alt: 'De verticale buisoven van Carbolite Gero bij een raam, met de regelaar ervoor en de gaskast rechts',
     cap: 'De gasmengoven van Carbolite Gero met de regelaar.',
     extra: {
-      'wire-loop-samples.jpg': { short: 'Monsters aan een draadlus', alt: 'Een dunne draadlus met enkele kleine glasachtige bolletjes', cap: 'Monsterbolletjes die aan een draadlus hangen.' },
+      'wire-loop-samples.jpg': { short: 'Samples aan een draadlus', alt: 'Een dunne draadlus met enkele kleine glasachtige bolletjes', cap: 'Samplebolletjes die aan een draadlus hangen.' },
     },
     specs: [['CO₂, CO, SO₂', 'en inerte gassen'], ['Zuurstoffugaciteit', 'ingesteld met het gasmengsel'], ['Gas-smeltreacties', 'bij hoge temperatuur']],
     text: 'De gasmengoven van Carbolite Gero is een experimenteel hogetemperatuursysteem, ontworpen om het gedrag van planetaire materialen onder een gecontroleerde atmosfeer te onderzoeken. Door nauwkeurige temperatuurregeling te combineren met een geregelde gastoevoer maakt de oven experimenten mogelijk in atmosferen met een op maat gekozen chemische samenstelling en zuurstoffugaciteit (fO₂, *oxygen fugacity*). Afhankelijk van de experimentele opstelling kan het systeem met verschillende gassen werken, waaronder CO₂, CO, SO₂ en inerte gassen. Zo kunnen de effecten van de samenstelling van de atmosfeer en van redoxomstandigheden op smelten, mineraalstabiliteit, oxidatie, reductie en wisselwerkingen tussen gas en smelt worden onderzocht. Binnen het laboratorium voor planetaire materialen ondersteunt de oven experimentele simulaties van omgevingen die van belang zijn voor rotsplaneten, waaronder de CO₂-rijke atmosfeer van Venus. De oven biedt een platform voor onderzoek naar chemische processen bij hoge temperatuur, de stabiliteit van planetaire materialen en wisselwerkingen tussen silicaatsmelten en gecontroleerde gasatmosferen.',
@@ -197,12 +197,12 @@ export const clouds = {
 };
 
 export const facilities = {
-  title: 'Monstervoorbereiding, gedeelde faciliteiten en eigen fabricage',
-  lead: 'Experimenten vragen meer dan de hoofdinstrumenten. Monsters worden aan onze eigen werkbank voorbereid en opgeslagen en geanalyseerd met de gedeelde instrumenten van de faculteit, en onderdelen op maat maken we zelf.',
+  title: 'Samplevoorbereiding, gedeelde faciliteiten en eigen fabricage',
+  lead: 'Experimenten vragen meer dan de hoofdinstrumenten. Samples worden aan onze eigen werkbank voorbereid en opgeslagen en geanalyseerd met de gedeelde instrumenten van de faculteit, en onderdelen op maat maken we zelf.',
   photo: { alt: 'Een laboratoriumwerkbank met een droogoven, een stereomicroscoop en twee hoge opbergkasten',
-    cap: 'De werkbank voor monstervoorbereiding, met een droogoven, een stereomicroscoop, exsiccatoren en monsteropslag.' },
+    cap: 'De werkbank voor samplevoorbereiding, met een droogoven, een stereomicroscoop, exsiccatoren en sampleopslag.' },
   groups: [
-    { t: 'Monstervoorbereiding', d: 'Een stereomicroscoop, een droogoven, exsiccatoren en droge opslag voor uitgangsmaterialen en afgeronde experimenten. Platina monstercapsules voor de pers worden onder een microscoop dichtgelast met een precisielasapparaat.' },
+    { t: 'Samplevoorbereiding', d: 'Een stereomicroscoop, een droogoven, exsiccatoren en droge opslag voor uitgangsmaterialen en afgeronde experimenten. Platina samplecapsules voor de pers worden onder een microscoop dichtgelast met een precisielasapparaat.' },
     { t: 'Analyse in gedeelde faciliteiten', d: 'Ramanspectroscopie, fouriertransformatie-infraroodspectroscopie (FTIR) en scanning-elektronenmicroscopie (SEM), naast algemene technieken zoals röntgendiffractie, thermische analyse en optische en confocale microscopie.' },
     { t: 'Eigen fabricage', d: 'Een groot 3D-printlaboratorium en een werkplaats voor machineonderdelen en mallen, zodat onderdelen op maat voor de experimenten ter plekke kunnen worden ontworpen en gemaakt.' },
   ],
@@ -234,12 +234,12 @@ export const gallery = {
   'venus-surface-simulator.jpg': { alt: instruments.sta.alt, cap: '*Venus Surface Simulator*' },
   'venus-surface-simulator-vessel.jpg': { alt: instruments.sta.extra['venus-surface-simulator-vessel.jpg'].alt, cap: '*Venus Surface Simulator*, detail' },
   'gas-mixing-furnace.jpg': { alt: instruments.furnace.alt, cap: 'Gasmengoven van Carbolite Gero' },
-  'sample-preparation-bench.jpg': { alt: facilities.photo.alt, cap: 'Werkbank voor monstervoorbereiding' },
-  'capsule-welder.jpg': { alt: instruments.press.extra['capsule-welder.jpg'].alt, cap: 'Dichtlassen van platina monstercapsules' },
-  'wire-loop-samples.jpg': { alt: instruments.furnace.extra['wire-loop-samples.jpg'].alt, cap: 'Monsterbolletjes aan een draadlus' },
+  'sample-preparation-bench.jpg': { alt: facilities.photo.alt, cap: 'Werkbank voor samplevoorbereiding' },
+  'capsule-welder.jpg': { alt: instruments.press.extra['capsule-welder.jpg'].alt, cap: 'Dichtlassen van platina samplecapsules' },
+  'wire-loop-samples.jpg': { alt: instruments.furnace.extra['wire-loop-samples.jpg'].alt, cap: 'Samplebolletjes aan een draadlus' },
   'run-product-carbonate-melt.jpg': { alt: instruments.press.extra['run-product-carbonate-melt.jpg'].alt, cap: 'Elektronenbeeld: carbonaat- en silicaatsmelt' },
   'run-product-silicate-melt.jpg': { alt: instruments.press.extra['run-product-silicate-melt.jpg'].alt, cap: 'Elektronenbeeld: silicaatsmelt en gas' },
-  'run-product-bse.jpg': { alt: instruments.press.extra['run-product-bse.jpg'].alt, cap: 'Elektronenmicroscoopbeeld van een monster' },
+  'run-product-bse.jpg': { alt: instruments.press.extra['run-product-bse.jpg'].alt, cap: 'Elektronenmicroscoopbeeld van een sample' },
   'ionic-liquid-mars-soil.jpg': { alt: clouds.photo.alt, cap: 'Ionische vloeistof op gesimuleerde Marsbodem' },
 };
 
@@ -254,15 +254,15 @@ export const scan = {
     plan: { name: 'Van boven',
       text: 'De ruimte recht van boven gezien. De ramen zitten onderaan en de deur bovenaan. Het werkeiland met de pers staat in het midden, de andere instrumenten staan langs de muren.' },
     press: { name: instruments.press.short, alt: instruments.press.alt, more: 'Meer over de pers',
-      text: 'De pers staat aan het eind van het werkeiland in het midden van de ruimte: een blauw frame op stalen kolommen, met de hoge witte kast voor de meters en de bediening ernaast. Ze perst en verhit een monster tot de omstandigheden in een planeet, tot 3,5 GPa en 1600 °C.' },
+      text: 'De pers staat aan het eind van het werkeiland in het midden van de ruimte: een blauw frame op stalen kolommen, met de hoge witte kast voor de meters en de bediening ernaast. Ze perst en verhit een sample tot de omstandigheden in een planeet, tot 3,5 GPa en 1600 °C.' },
     rheometer: { name: 'Reometer', alt: instruments.rheometer.alt, more: 'Meer over de reometer',
       text: 'De reometer staat bij de ramen in een veiligheidsbehuizing van gaas, naast het bureau met de besturingscomputer. Hij meet hoe gemakkelijk een smelt stroomt, bij temperaturen tot 1730 °C en in een gekozen gas.' },
     sta: { name: instruments.sta.short, alt: instruments.sta.alt, more: 'Meer over de *Venus Surface Simulator*',
-      text: 'De *Venus Surface Simulator* staat op de tafel tegen de muur, met de besturingseenheden en gasleidingen eronder. Hij weegt een monster en volgt de warmtestroom in heet, dicht gas, tot 1200 °C en 150 bar. De omstandigheden aan het oppervlak van Venus liggen ruim binnen dat bereik.' },
+      text: 'De *Venus Surface Simulator* staat op de tafel tegen de muur, met de besturingseenheden en gasleidingen eronder. Hij weegt een sample en volgt de warmtestroom in heet, dicht gas, tot 1200 °C en 150 bar. De omstandigheden aan het oppervlak van Venus liggen ruim binnen dat bereik.' },
     furnace: { name: instruments.furnace.short, alt: instruments.furnace.alt, more: 'Meer over de oven',
-      text: 'De gasmengoven is de donkere toren bij de ramen, met de regelaar ervoor en de gaskast ernaast. Monsters worden verhit in een stromend mengsel van gassen zoals CO₂, CO en SO₂, dat bepaalt hoeveel zuurstof voor ze beschikbaar is.' },
-    prep: { name: 'Monstervoorbereiding', alt: facilities.photo.alt, more: 'Meer over monstervoorbereiding',
-      text: 'De werkbank waar monsters worden voorbereid en opgeslagen: een droogoven, een stereomicroscoop en de exsiccatorkasten die uitgangsmaterialen en afgeronde experimenten droog houden.' },
+      text: 'De gasmengoven is de donkere toren bij de ramen, met de regelaar ervoor en de gaskast ernaast. Samples worden verhit in een stromend mengsel van gassen zoals CO₂, CO en SO₂, dat bepaalt hoeveel zuurstof voor ze beschikbaar is.' },
+    prep: { name: 'Samplevoorbereiding', alt: facilities.photo.alt, more: 'Meer over samplevoorbereiding',
+      text: 'De werkbank waar samples worden voorbereid en opgeslagen: een droogoven, een stereomicroscoop en de exsiccatorkasten die uitgangsmaterialen en afgeronde experimenten droog houden.' },
   },
 };
 
@@ -290,7 +290,7 @@ export const funderLogos = {
 // only when the word is actually broken. A word with a capital letter is found the same way.
 export const breaks = [
   'hogetemperatuur|reometer', 'hogetemperatuur|experimenten', 'hogetemperatuur|laboratorium', 'sample|temperatuur',
-  'carbonaat|smelt', 'silicaat|smelt', 'zuurstof|fugaciteit', 'monster|voorbereiding', 'monster|bolletjes',
+  'carbonaat|smelt', 'silicaat|smelt', 'zuurstof|fugaciteit', 'sample|voorbereiding', 'sample|bolletjes',
   'elektronen|microscoop|beeld', 'elektronen|microscopie', 'materiaal|karakterisering', 'verdampings|thermodynamica',
   'zwavelzuur|chemie', 'stereo|microscoop', 'onderzoeks|thema’s',
 ];
@@ -371,7 +371,7 @@ export const ui = {
   'Inside the clouds of Venus': 'In de wolken van Venus',
   'Around the instruments': 'Rondom de instrumenten',
   'More about these facilities:': 'Meer over deze faciliteiten:',
-  'Find the preparation bench in the 3D model of the laboratory →': 'Bekijk de werkbank voor monstervoorbereiding in het 3D-model van het laboratorium →',
+  'Find the preparation bench in the 3D model of the laboratory →': 'Bekijk de werkbank voor samplevoorbereiding in het 3D-model van het laboratorium →',
 
   // people page
   'The team of the {name}, led by Dr. Edgar Steenstra.': 'Het team van het {name}, onder leiding van dr. Edgar Steenstra.',
